@@ -8,9 +8,8 @@ use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use tokio::sync::RwLock;
-use tracing::{debug, error, info, warn};
+use tracing::{debug, info, warn};
 
 /// Configuration for the GraphRAG client.
 #[derive(Debug, Clone)]
@@ -300,14 +299,14 @@ impl GraphRAGClient {
 
     /// Simple keyword-based similarity (fallback when embeddings unavailable)
     fn keyword_similarity(query: &str, content: &str) -> f32 {
-        let query_words: std::collections::HashSet<_> = query
-            .to_lowercase()
+        let query_lower = query.to_lowercase();
+        let query_words: std::collections::HashSet<&str> = query_lower
             .split_whitespace()
             .filter(|w| w.len() > 2)
             .collect();
 
-        let content_words: std::collections::HashSet<_> = content
-            .to_lowercase()
+        let content_lower = content.to_lowercase();
+        let content_words: std::collections::HashSet<&str> = content_lower
             .split_whitespace()
             .filter(|w| w.len() > 2)
             .collect();
@@ -335,6 +334,7 @@ impl GraphRAGClient {
         };
 
         let embedding = self.get_embedding(embed_content).await;
+        let has_embedding = embedding.is_some();
 
         let stored = StoredMemory {
             id: uuid::Uuid::new_v4().to_string(),
@@ -379,7 +379,7 @@ impl GraphRAGClient {
             "Indexed memory: {} bytes, tags: {:?}, has_embedding: {}",
             item.content.len(),
             item.tags,
-            embedding.is_some()
+            has_embedding
         );
 
         Ok(())
@@ -490,7 +490,9 @@ impl MemoryBackend for GraphRAGClient {
                         results.push(RetrievedContext {
                             content: mem.content,
                             score: score * self.config.project_weight + (1.0 - self.config.project_weight),
+                            tags: mem.tags,
                             project: Some(project.to_string_lossy().to_string()),
+                            timestamp: Some(mem.timestamp.to_string()),
                         });
                     }
                 }
@@ -506,7 +508,9 @@ impl MemoryBackend for GraphRAGClient {
                     results.push(RetrievedContext {
                         content: mem.content,
                         score,
+                        tags: mem.tags,
                         project: None,
+                        timestamp: Some(mem.timestamp.to_string()),
                     });
                 }
             }
@@ -550,7 +554,9 @@ impl MemoryBackend for GraphRAGClient {
                         results.push(RetrievedContext {
                             content: mem.content.clone(),
                             score: 1.0,
+                            tags: mem.tags.clone(),
                             project: Some(project.to_string_lossy().to_string()),
+                            timestamp: Some(mem.timestamp.to_string()),
                         });
                     }
                 }
@@ -568,7 +574,9 @@ impl MemoryBackend for GraphRAGClient {
                     results.push(RetrievedContext {
                         content: mem.content.clone(),
                         score: 1.0,
+                        tags: mem.tags.clone(),
                         project: None,
+                        timestamp: Some(mem.timestamp.to_string()),
                     });
                 }
             }
