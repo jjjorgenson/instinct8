@@ -1,0 +1,30 @@
+[package]
+name = "graphrag-memory-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "MCP server for GraphRAG-based long-term memory"
+
+[[bin]]
+name = "graphrag-memory-server"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+codex-core = { workspace = true, features = ["graphrag"] }
+mcp-types = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = [
+    "io-std",
+    "macros",
+    "rt-multi-thread",
+    "signal",
+] }
+tracing = { workspace = true, features = ["log"] }
+tracing-subscriber = { workspace = true, features = ["env-filter", "fmt"] }

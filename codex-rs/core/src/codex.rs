@@ -1107,6 +1107,7 @@ impl Session {
     }
 
     /// Append ResponseItems to the in-memory conversation history only.
+    /// Also indexes tool outputs to the memory backend if enabled.
     pub(crate) async fn record_into_history(
         &self,
         items: &[ResponseItem],
@@ -1114,6 +1115,22 @@ impl Session {
     ) {
         let mut state = self.state.lock().await;
         state.record_items(items.iter(), turn_context.truncation_policy);
+
+        // Index tool outputs to long-term memory if backend is available
+        if let Some(memory) = &self.services.memory_backend {
+            for item in items {
+                if let ResponseItem::FunctionCallOutput { output, .. } = item {
+                    // Extract tool name from the output if available
+                    let tool_name = "tool_output"; // TODO: Get actual tool name from call_id lookup
+                    if let Err(e) = memory
+                        .index_tool_output(tool_name, &output.content, Some(&turn_context.cwd))
+                        .await
+                    {
+                        tracing::warn!("Failed to index tool output to memory: {}", e);
+                    }
+                }
+            }
+        }
     }
 
     pub(crate) async fn record_model_warning(&self, message: impl Into<String>, ctx: &TurnContext) {
@@ -1203,6 +1220,99 @@ impl Session {
     pub(crate) async fn clone_history(&self) -> ContextManager {
         let state = self.state.lock().await;
         state.clone_history()
+    }
+
+    /// Get history for prompt, augmented with relevant context from long-term memory.
+    ///
+    /// This method:
+    /// 1. Gets the current conversation history
+    /// 2. Extracts the latest user query
+    /// 3. Retrieves relevant past context from memory backend
+    /// 4. Prepends retrieved context as a system message
+    pub(crate) async fn get_history_with_memory(&self, cwd: &std::path::Path) -> Vec<ResponseItem> {
+        let mut history = self.clone_history().await.get_history_for_prompt();
+
+        // Check if memory backend is available
+        let Some(memory) = &self.services.memory_backend else {
+            return history;
+        };
+
+        if !memory.is_available() {
+            return history;
+        }
+
+        // Extract the latest user query from history
+        let query = Self::extract_latest_user_query(&history);
+        if query.is_empty() {
+            return history;
+        }
+
+        // Retrieve relevant context from memory
+        match memory.retrieve(&query, Some(cwd), 5).await {
+            Ok(contexts) if !contexts.is_empty() => {
+                // Format retrieved context as a system message
+                let context_text = contexts
+                    .iter()
+                    .map(|c| format!("- [score: {:.2}] {}", c.score, c.content))
+                    .collect::<Vec<_>>()
+                    .join("\n");
+
+                let memory_context_item = ResponseItem::Message {
+                    id: None,
+                    role: "system".to_string(),
+                    content: vec![ContentItem::InputText {
+                        text: format!(
+                            "<retrieved_memory_context>\nRelevant context from previous sessions:\n{}\n</retrieved_memory_context>",
+                            context_text
+                        ),
+                    }],
+                };
+
+                // Prepend memory context to history (after any initial system message)
+                let insert_pos = history
+                    .iter()
+                    .position(|item| {
+                        !matches!(item, ResponseItem::Message { role, .. } if role == "system")
+                    })
+                    .unwrap_or(0);
+
+                history.insert(insert_pos, memory_context_item);
+                debug!(
+                    "Augmented history with {} memory context items",
+                    contexts.len()
+                );
+            }
+            Ok(_) => {
+                // No relevant context found
+            }
+            Err(e) => {
+                warn!("Failed to retrieve from memory backend: {}", e);
+            }
+        }
+
+        history
+    }
+
+    /// Extract the latest user query from conversation history.
+    fn extract_latest_user_query(history: &[ResponseItem]) -> String {
+        history
+            .iter()
+            .rev()
+            .find_map(|item| {
+                if let ResponseItem::Message { role, content, .. } = item {
+                    if role == "user" {
+                        return content.iter().find_map(|ci| {
+                            if let ContentItem::InputText { text } = ci {
+                                Some(text.clone())
+                            } else {
+                                None
+                            }
+                        });
+                    }
+                }
+                None
+            })
+            .unwrap_or_default()
     }
 
     pub(crate) async fn update_token_usage_info(
@@ -2070,10 +2180,11 @@ pub(crate) async fn run_task(
             .collect::<Vec<ResponseItem>>();
 
         // Construct the input that we will send to the model.
+        // This includes history augmented with relevant context from long-term memory.
         let turn_input: Vec<ResponseItem> = {
             sess.record_conversation_items(&turn_context, &pending_input)
                 .await;
-            sess.clone_history().await.get_history_for_prompt()
+            sess.get_history_with_memory(&turn_context.cwd).await
         };
 
         let turn_input_messages = turn_input
