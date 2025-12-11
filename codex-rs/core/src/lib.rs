@@ -124,3 +124,6 @@ pub use compact::content_items_to_text;
 pub use event_mapping::parse_turn_item;
 pub mod compact;
 pub mod otel_init;
+
+// Memory backend for long-term storage (GraphRAG)
+pub mod memory_backend;

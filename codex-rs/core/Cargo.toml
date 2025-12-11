@@ -89,9 +89,13 @@ uuid = { workspace = true, features = ["serde", "v4", "v5"] }
 which = { workspace = true }
 wildmatch = { workspace = true }
 
+# GraphRAG for long-term memory
+graphrag-rs = { workspace = true, optional = true }
+
 [features]
 deterministic_process_ids = []
 test-support = []
+graphrag = ["graphrag-rs"]
 
 
 [target.'cfg(target_os = "linux")'.dependencies]

@@ -284,6 +284,9 @@ pub struct Config {
 
     /// OTEL configuration (exporter type, endpoint, headers, etc.).
     pub otel: crate::config::types::OtelConfig,
+
+    /// Memory backend configuration for long-term storage using GraphRAG.
+    pub memory_backend: crate::config::types::MemoryBackendConfig,
 }
 
 impl Config {
@@ -719,6 +722,9 @@ pub struct ConfigToml {
 
     /// OTEL configuration.
     pub otel: Option<crate::config::types::OtelConfigToml>,
+
+    /// Memory backend configuration for long-term storage.
+    pub memory_backend: Option<crate::config::types::MemoryBackendConfig>,
 
     /// Tracks whether the Windows onboarding screen has been acknowledged.
     pub windows_wsl_setup_acknowledged: Option<bool>,
@@ -1264,6 +1270,7 @@ impl Config {
                     exporter,
                 }
             },
+            memory_backend: cfg.memory_backend.unwrap_or_default(),
         };
         Ok(config)
     }
@@ -3004,6 +3011,7 @@ model_verbosity = "high"
                 animations: true,
                 show_tooltips: true,
                 otel: OtelConfig::default(),
+                memory_backend: Default::default(),
             },
             o3_profile_config
         );
@@ -3079,6 +3087,7 @@ model_verbosity = "high"
             animations: true,
             show_tooltips: true,
             otel: OtelConfig::default(),
+            memory_backend: Default::default(),
         };
 
         assert_eq!(expected_gpt3_profile_config, gpt3_profile_config);
@@ -3169,6 +3178,7 @@ model_verbosity = "high"
             animations: true,
             show_tooltips: true,
             otel: OtelConfig::default(),
+            memory_backend: Default::default(),
         };
 
         assert_eq!(expected_zdr_profile_config, zdr_profile_config);
@@ -3245,6 +3255,7 @@ model_verbosity = "high"
             animations: true,
             show_tooltips: true,
             otel: OtelConfig::default(),
+            memory_backend: Default::default(),
         };
 
         assert_eq!(expected_gpt5_profile_config, gpt5_profile_config);

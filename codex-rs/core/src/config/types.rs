@@ -530,6 +530,66 @@ pub enum ReasoningSummaryFormat {
     Experimental,
 }
 
+// ===== Memory Backend Configuration =====
+
+/// Configuration for long-term memory storage using GraphRAG.
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq, Default)]
+pub struct MemoryBackendConfig {
+    /// Enable the memory backend. Defaults to false.
+    #[serde(default)]
+    pub enabled: bool,
+
+    /// Storage path for the memory database.
+    /// Defaults to `~/.codex/memory/`.
+    #[serde(default)]
+    pub storage_path: Option<PathBuf>,
+
+    /// Enable project-specific memory graphs.
+    /// When true, each project gets its own isolated graph.
+    /// Defaults to true.
+    #[serde(default = "default_true")]
+    pub project_specific: bool,
+
+    /// Automatically index tool outputs to memory.
+    /// Defaults to true.
+    #[serde(default = "default_true")]
+    pub index_tool_outputs: bool,
+
+    /// Automatically index user messages to memory.
+    /// Defaults to false.
+    #[serde(default)]
+    pub index_user_messages: bool,
+
+    /// Maximum number of context nodes to retrieve per query.
+    /// Defaults to 5.
+    #[serde(default = "default_max_retrieved_nodes")]
+    pub max_retrieved_nodes: usize,
+
+    /// Minimum similarity threshold for retrieval (0.0 to 1.0).
+    /// Results below this threshold are filtered out.
+    /// Defaults to 0.7.
+    #[serde(default = "default_similarity_threshold")]
+    pub similarity_threshold: f32,
+
+    /// Weight for project-specific results vs global (0.0 to 1.0).
+    /// Higher values prioritize project-specific knowledge.
+    /// Defaults to 0.7.
+    #[serde(default = "default_project_weight")]
+    pub project_weight: f32,
+}
+
+const fn default_max_retrieved_nodes() -> usize {
+    5
+}
+
+const fn default_similarity_threshold() -> f32 {
+    0.7
+}
+
+const fn default_project_weight() -> f32 {
+    0.7
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

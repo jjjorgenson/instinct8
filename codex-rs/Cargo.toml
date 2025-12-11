@@ -232,6 +232,9 @@ wildmatch = "2.6.1"
 wiremock = "0.6"
 zeroize = "1.8.2"
 
+# GraphRAG for long-term memory
+graphrag-rs = { git = "https://github.com/automataIA/graphrag-rs.git", features = ["code-chunking", "ollama", "lancedb"] }
+
 [workspace.lints]
 rust = {}
 
