@@ -1,10 +1,11 @@
 //! GraphRAG-rs client implementation for long-term memory.
 //!
-//! This module wraps the graphrag-rs library to provide persistent,
-//! graph-based retrieval-augmented generation for coding context.
+//! This module provides persistent, embedding-based retrieval-augmented
+//! generation for coding context using OpenAI embeddings.
 
 use super::traits::{MemoryBackend, MemoryError, MemoryItem, MemoryResult, RetrievedContext};
 use async_trait::async_trait;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -24,6 +25,10 @@ pub struct GraphRAGConfig {
     pub similarity_threshold: f32,
     /// Weight for project-specific results vs global (0.0 to 1.0)
     pub project_weight: f32,
+    /// OpenAI API key for embeddings
+    pub openai_api_key: Option<String>,
+    /// Embedding model name
+    pub embedding_model: String,
 }
 
 impl Default for GraphRAGConfig {
@@ -35,23 +40,53 @@ impl Default for GraphRAGConfig {
                 .join("memory"),
             project_specific: true,
             max_retrieved_nodes: 5,
-            similarity_threshold: 0.7,
+            similarity_threshold: 0.5,
             project_weight: 0.7,
+            openai_api_key: std::env::var("OPENAI_API_KEY").ok(),
+            embedding_model: "text-embedding-3-small".to_string(),
         }
     }
+}
+
+/// Stored memory document with embedding
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StoredMemory {
+    pub id: String,
+    pub content: String,
+    pub tags: Vec<String>,
+    pub timestamp: u64,
+    pub embedding: Option<Vec<f32>>,
+    pub metadata: Option<serde_json::Value>,
+}
+
+/// OpenAI embedding response
+#[derive(Debug, Deserialize)]
+struct EmbeddingResponse {
+    data: Vec<EmbeddingData>,
+}
+
+#[derive(Debug, Deserialize)]
+struct EmbeddingData {
+    embedding: Vec<f32>,
 }
 
 /// GraphRAG client for long-term memory storage.
 ///
 /// Supports hybrid storage with:
-/// - Global graph at `{storage_path}/global.lance`
-/// - Project graphs at `{storage_path}/projects/{project_hash}/graph.lance`
+/// - Global graph at `{storage_path}/global/`
+/// - Project graphs at `{storage_path}/projects/{project_hash}/`
 pub struct GraphRAGClient {
     config: GraphRAGConfig,
     /// Cache of project path to hash mapping
     project_hashes: RwLock<HashMap<PathBuf, String>>,
+    /// In-memory cache of stored memories (global)
+    global_memories: RwLock<Vec<StoredMemory>>,
+    /// In-memory cache of project memories
+    project_memories: RwLock<HashMap<String, Vec<StoredMemory>>>,
     /// Whether the client is initialized
     initialized: bool,
+    /// HTTP client for OpenAI API
+    http_client: reqwest::Client,
 }
 
 impl GraphRAGClient {
@@ -65,7 +100,15 @@ impl GraphRAGClient {
             ))
         })?;
 
-        // Create projects subdirectory
+        // Create subdirectories
+        let global_dir = config.storage_path.join("global");
+        std::fs::create_dir_all(&global_dir).map_err(|e| {
+            MemoryError::StorageError(format!(
+                "Failed to create global directory {:?}: {}",
+                global_dir, e
+            ))
+        })?;
+
         let projects_dir = config.storage_path.join("projects");
         std::fs::create_dir_all(&projects_dir).map_err(|e| {
             MemoryError::StorageError(format!(
@@ -74,21 +117,99 @@ impl GraphRAGClient {
             ))
         })?;
 
+        let has_api_key = config.openai_api_key.is_some();
         info!(
-            "GraphRAG client initialized with storage at {:?}",
-            config.storage_path
+            "GraphRAG client initialized with storage at {:?}, embeddings: {}",
+            config.storage_path,
+            if has_api_key { "OpenAI" } else { "keyword-based" }
         );
 
-        Ok(Self {
+        let client = Self {
             config,
             project_hashes: RwLock::new(HashMap::new()),
+            global_memories: RwLock::new(Vec::new()),
+            project_memories: RwLock::new(HashMap::new()),
             initialized: true,
-        })
+            http_client: reqwest::Client::new(),
+        };
+
+        Ok(client)
     }
 
     /// Create a new GraphRAG client with default configuration.
     pub fn with_defaults() -> MemoryResult<Self> {
         Self::new(GraphRAGConfig::default())
+    }
+
+    /// Create from memory backend config
+    pub fn from_config(
+        memory_config: &crate::config::types::MemoryBackendConfig,
+        openai_api_key: Option<String>,
+    ) -> MemoryResult<Self> {
+        let storage_path = memory_config
+            .storage_path
+            .clone()
+            .unwrap_or_else(|| {
+                dirs::home_dir()
+                    .unwrap_or_else(|| PathBuf::from("."))
+                    .join(".codex")
+                    .join("memory")
+            });
+
+        let config = GraphRAGConfig {
+            storage_path,
+            project_specific: memory_config.project_specific,
+            max_retrieved_nodes: memory_config.max_retrieved_nodes,
+            similarity_threshold: memory_config.similarity_threshold,
+            project_weight: memory_config.project_weight,
+            openai_api_key,
+            embedding_model: memory_config.embedding_model.clone(),
+        };
+
+        Self::new(config)
+    }
+
+    /// Load memories from disk into cache
+    pub async fn load_from_disk(&self) -> MemoryResult<()> {
+        // Load global memories
+        let global_path = self.config.storage_path.join("global").join("memories.json");
+        if global_path.exists() {
+            match std::fs::read_to_string(&global_path) {
+                Ok(content) => {
+                    if let Ok(memories) = serde_json::from_str::<Vec<StoredMemory>>(&content) {
+                        let mut cache = self.global_memories.write().await;
+                        *cache = memories;
+                        info!("Loaded {} global memories from disk", cache.len());
+                    }
+                }
+                Err(e) => {
+                    warn!("Failed to load global memories: {}", e);
+                }
+            }
+        }
+
+        // Load project memories
+        let projects_dir = self.config.storage_path.join("projects");
+        if let Ok(entries) = std::fs::read_dir(&projects_dir) {
+            for entry in entries.flatten() {
+                if entry.path().is_dir() {
+                    let memories_path = entry.path().join("memories.json");
+                    if memories_path.exists() {
+                        if let Ok(content) = std::fs::read_to_string(&memories_path) {
+                            if let Ok(memories) = serde_json::from_str::<Vec<StoredMemory>>(&content)
+                            {
+                                let project_hash = entry.file_name().to_string_lossy().to_string();
+                                let mut cache = self.project_memories.write().await;
+                                info!("Loaded {} memories for project {}", memories.len(), project_hash);
+                                cache.insert(project_hash, memories);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Ok(())
     }
 
     /// Get a hash for a project path (for directory naming).
@@ -115,87 +236,179 @@ impl GraphRAGClient {
         short_hash.to_string()
     }
 
-    /// Get the storage path for a project-specific graph.
-    async fn get_project_storage_path(&self, project: &Path) -> PathBuf {
-        let hash = self.get_project_hash(project).await;
-        self.config
-            .storage_path
-            .join("projects")
-            .join(&hash)
+    /// Get embedding from OpenAI
+    async fn get_embedding(&self, text: &str) -> Option<Vec<f32>> {
+        let api_key = self.config.openai_api_key.as_ref()?;
+
+        let url = "https://api.openai.com/v1/embeddings";
+        let body = serde_json::json!({
+            "model": self.config.embedding_model,
+            "input": text
+        });
+
+        match self
+            .http_client
+            .post(url)
+            .header("Authorization", format!("Bearer {}", api_key))
+            .header("Content-Type", "application/json")
+            .json(&body)
+            .send()
+            .await
+        {
+            Ok(response) => {
+                if response.status().is_success() {
+                    match response.json::<EmbeddingResponse>().await {
+                        Ok(embed_response) => {
+                            if let Some(data) = embed_response.data.first() {
+                                return Some(data.embedding.clone());
+                            }
+                        }
+                        Err(e) => {
+                            debug!("Failed to parse embedding response: {}", e);
+                        }
+                    }
+                } else {
+                    let status = response.status();
+                    let body = response.text().await.unwrap_or_default();
+                    debug!("OpenAI embedding API error {}: {}", status, body);
+                }
+                None
+            }
+            Err(e) => {
+                debug!("Failed to get embedding from OpenAI: {}", e);
+                None
+            }
+        }
     }
 
-    /// Get the global storage path.
-    fn get_global_storage_path(&self) -> PathBuf {
-        self.config.storage_path.join("global.lance")
+    /// Calculate cosine similarity between two vectors
+    fn cosine_similarity(a: &[f32], b: &[f32]) -> f32 {
+        if a.len() != b.len() || a.is_empty() {
+            return 0.0;
+        }
+
+        let dot: f32 = a.iter().zip(b.iter()).map(|(x, y)| x * y).sum();
+        let norm_a: f32 = a.iter().map(|x| x * x).sum::<f32>().sqrt();
+        let norm_b: f32 = b.iter().map(|x| x * x).sum::<f32>().sqrt();
+
+        if norm_a == 0.0 || norm_b == 0.0 {
+            return 0.0;
+        }
+
+        dot / (norm_a * norm_b)
     }
 
-    /// Index to the global graph.
-    async fn index_to_global(&self, item: &MemoryItem) -> MemoryResult<()> {
-        let storage_path = self.get_global_storage_path();
-        self.index_to_storage(&storage_path, item).await
+    /// Simple keyword-based similarity (fallback when embeddings unavailable)
+    fn keyword_similarity(query: &str, content: &str) -> f32 {
+        let query_words: std::collections::HashSet<_> = query
+            .to_lowercase()
+            .split_whitespace()
+            .filter(|w| w.len() > 2)
+            .collect();
+
+        let content_words: std::collections::HashSet<_> = content
+            .to_lowercase()
+            .split_whitespace()
+            .filter(|w| w.len() > 2)
+            .collect();
+
+        if query_words.is_empty() {
+            return 0.0;
+        }
+
+        let intersection = query_words.intersection(&content_words).count();
+        intersection as f32 / query_words.len() as f32
     }
 
-    /// Index to a project-specific graph.
-    async fn index_to_project(&self, item: &MemoryItem, project: &Path) -> MemoryResult<()> {
-        let storage_path = self.get_project_storage_path(project).await;
+    /// Index a memory item to storage
+    async fn index_memory(
+        &self,
+        item: &MemoryItem,
+        is_global: bool,
+        project_hash: Option<&str>,
+    ) -> MemoryResult<()> {
+        // Truncate content for embedding (OpenAI has token limits)
+        let embed_content = if item.content.len() > 8000 {
+            &item.content[..8000]
+        } else {
+            &item.content
+        };
 
-        // Ensure project directory exists
-        std::fs::create_dir_all(&storage_path).map_err(|e| {
-            MemoryError::StorageError(format!(
-                "Failed to create project storage {:?}: {}",
-                storage_path, e
-            ))
-        })?;
+        let embedding = self.get_embedding(embed_content).await;
 
-        self.index_to_storage(&storage_path.join("graph.lance"), item).await
-    }
+        let stored = StoredMemory {
+            id: uuid::Uuid::new_v4().to_string(),
+            content: item.content.clone(),
+            tags: item.tags.clone(),
+            timestamp: std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0),
+            embedding,
+            metadata: item.metadata.clone(),
+        };
 
-    /// Index an item to a specific storage location.
-    async fn index_to_storage(&self, _storage_path: &Path, item: &MemoryItem) -> MemoryResult<()> {
-        // TODO: Integrate with actual graphrag-rs API
-        // For now, log the indexing operation
+        if is_global {
+            let mut cache = self.global_memories.write().await;
+            cache.push(stored);
+
+            // Persist to disk
+            let path = self.config.storage_path.join("global").join("memories.json");
+            if let Ok(json) = serde_json::to_string_pretty(&*cache) {
+                if let Err(e) = std::fs::write(&path, json) {
+                    warn!("Failed to persist global memories: {}", e);
+                }
+            }
+        } else if let Some(hash) = project_hash {
+            let mut cache = self.project_memories.write().await;
+            let memories = cache.entry(hash.to_string()).or_insert_with(Vec::new);
+            memories.push(stored);
+
+            // Persist to disk
+            let dir = self.config.storage_path.join("projects").join(hash);
+            std::fs::create_dir_all(&dir).ok();
+            let path = dir.join("memories.json");
+            if let Ok(json) = serde_json::to_string_pretty(memories) {
+                if let Err(e) = std::fs::write(&path, json) {
+                    warn!("Failed to persist project memories: {}", e);
+                }
+            }
+        }
+
         debug!(
-            "Indexing item to memory: {} bytes, tags: {:?}",
+            "Indexed memory: {} bytes, tags: {:?}, has_embedding: {}",
             item.content.len(),
-            item.tags
+            item.tags,
+            embedding.is_some()
         );
-
-        // Placeholder for graphrag-rs integration:
-        // ```
-        // use graphrag_rs::{GraphRAG, ConfigPreset};
-        // let mut graph = GraphRAG::builder()
-        //     .with_preset(ConfigPreset::Balanced)
-        //     .with_storage_path(storage_path)
-        //     .build()?;
-        // graph.add_text(&item.content, item.tags.clone())?;
-        // graph.persist()?;
-        // ```
 
         Ok(())
     }
 
-    /// Retrieve from a specific storage location.
-    async fn retrieve_from_storage(
+    /// Retrieve memories from storage
+    async fn retrieve_memories(
         &self,
-        _storage_path: &Path,
         query: &str,
+        memories: &[StoredMemory],
         limit: usize,
-    ) -> MemoryResult<Vec<RetrievedContext>> {
-        // TODO: Integrate with actual graphrag-rs API
-        debug!(
-            "Retrieving from memory: query='{}', limit={}",
-            query, limit
-        );
+    ) -> Vec<(StoredMemory, f32)> {
+        let query_embedding = self.get_embedding(query).await;
 
-        // Placeholder for graphrag-rs integration:
-        // ```
-        // use graphrag_rs::{GraphRAG, ConfigPreset};
-        // let graph = GraphRAG::load(storage_path)?;
-        // let results = graph.query(query, limit)?;
-        // results.iter().map(|r| RetrievedContext { ... }).collect()
-        // ```
+        let mut scored: Vec<(StoredMemory, f32)> = memories
+            .iter()
+            .map(|m| {
+                let score = if let (Some(q_emb), Some(m_emb)) = (&query_embedding, &m.embedding) {
+                    Self::cosine_similarity(q_emb, m_emb)
+                } else {
+                    Self::keyword_similarity(query, &m.content)
+                };
+                (m.clone(), score)
+            })
+            .collect();
 
-        Ok(vec![])
+        scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        scored.truncate(limit);
+        scored
     }
 }
 
@@ -216,15 +429,40 @@ impl MemoryBackend for GraphRAGClient {
 
         // Always index to project if provided
         if let Some(project) = project {
-            self.index_to_project(&item, project).await?;
+            let hash = self.get_project_hash(project).await;
+            self.index_memory(&item, false, Some(&hash)).await?;
         }
 
         // Index to global if it's valuable cross-project knowledge
         if is_global_worthy || project.is_none() {
-            self.index_to_global(&item).await?;
+            self.index_memory(&item, true, None).await?;
         }
 
         Ok(())
+    }
+
+    async fn index_tool_output(
+        &self,
+        tool_name: &str,
+        content: &str,
+        project: Option<&Path>,
+    ) -> MemoryResult<()> {
+        // Skip indexing very short outputs
+        if content.len() < 50 {
+            return Ok(());
+        }
+
+        // Create a memory item from tool output
+        let item = MemoryItem {
+            content: content.to_string(),
+            tags: vec![format!("tool:{}", tool_name)],
+            metadata: Some(serde_json::json!({
+                "source": "tool_output",
+                "tool_name": tool_name
+            })),
+        };
+
+        self.index_item(item, project).await
     }
 
     async fn retrieve(
@@ -241,45 +479,35 @@ impl MemoryBackend for GraphRAGClient {
         let project_limit = (limit as f32 * self.config.project_weight).ceil() as usize;
         let global_limit = limit.saturating_sub(project_limit).max(1);
 
-        // Query project-specific graph first (higher weight)
+        // Query project-specific memories first (higher weight)
         if let Some(project) = project {
-            let project_path = self.get_project_storage_path(project).await.join("graph.lance");
-            if project_path.exists() {
-                match self
-                    .retrieve_from_storage(&project_path, query, project_limit)
-                    .await
-                {
-                    Ok(mut project_results) => {
-                        // Boost project results by project_weight
-                        for r in &mut project_results {
-                            r.score *= self.config.project_weight;
-                            r.project = Some(project.to_string_lossy().to_string());
-                        }
-                        results.extend(project_results);
-                    }
-                    Err(e) => {
-                        warn!("Failed to retrieve from project graph: {}", e);
+            let hash = self.get_project_hash(project).await;
+            let cache = self.project_memories.read().await;
+            if let Some(memories) = cache.get(&hash) {
+                let project_results = self.retrieve_memories(query, memories, project_limit).await;
+                for (mem, score) in project_results {
+                    if score >= self.config.similarity_threshold {
+                        results.push(RetrievedContext {
+                            content: mem.content,
+                            score: score * self.config.project_weight + (1.0 - self.config.project_weight),
+                            project: Some(project.to_string_lossy().to_string()),
+                        });
                     }
                 }
             }
         }
 
-        // Query global graph
-        let global_path = self.get_global_storage_path();
-        if global_path.exists() {
-            match self
-                .retrieve_from_storage(&global_path, query, global_limit)
-                .await
-            {
-                Ok(mut global_results) => {
-                    // Apply global weight
-                    for r in &mut global_results {
-                        r.score *= 1.0 - self.config.project_weight;
-                    }
-                    results.extend(global_results);
-                }
-                Err(e) => {
-                    warn!("Failed to retrieve from global graph: {}", e);
+        // Query global memories
+        {
+            let cache = self.global_memories.read().await;
+            let global_results = self.retrieve_memories(query, &cache, global_limit).await;
+            for (mem, score) in global_results {
+                if score >= self.config.similarity_threshold {
+                    results.push(RetrievedContext {
+                        content: mem.content,
+                        score,
+                        project: None,
+                    });
                 }
             }
         }
@@ -288,8 +516,11 @@ impl MemoryBackend for GraphRAGClient {
         results.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal));
         results.truncate(limit);
 
-        // Filter by threshold
-        results.retain(|r| r.score >= self.config.similarity_threshold);
+        debug!(
+            "Retrieved {} memories for query: '{}'",
+            results.len(),
+            if query.len() > 50 { &query[..50] } else { query }
+        );
 
         Ok(results)
     }
@@ -304,13 +535,47 @@ impl MemoryBackend for GraphRAGClient {
             return Err(MemoryError::NotAvailable);
         }
 
-        // TODO: Implement listing functionality
-        debug!(
-            "Listing memories: project={:?}, tags={:?}, limit={}",
-            project, tags, limit
-        );
+        let mut results = Vec::new();
 
-        Ok(vec![])
+        // Collect from project if specified
+        if let Some(project) = project {
+            let hash = self.get_project_hash(project).await;
+            let cache = self.project_memories.read().await;
+            if let Some(memories) = cache.get(&hash) {
+                for mem in memories {
+                    let matches_tags = tags.map_or(true, |t| {
+                        t.iter().any(|tag| mem.tags.contains(tag))
+                    });
+                    if matches_tags {
+                        results.push(RetrievedContext {
+                            content: mem.content.clone(),
+                            score: 1.0,
+                            project: Some(project.to_string_lossy().to_string()),
+                        });
+                    }
+                }
+            }
+        }
+
+        // Collect from global
+        {
+            let cache = self.global_memories.read().await;
+            for mem in cache.iter() {
+                let matches_tags = tags.map_or(true, |t| {
+                    t.iter().any(|tag| mem.tags.contains(tag))
+                });
+                if matches_tags {
+                    results.push(RetrievedContext {
+                        content: mem.content.clone(),
+                        score: 1.0,
+                        project: None,
+                    });
+                }
+            }
+        }
+
+        results.truncate(limit);
+        Ok(results)
     }
 
     async fn persist(&self) -> MemoryResult<()> {
@@ -318,8 +583,36 @@ impl MemoryBackend for GraphRAGClient {
             return Err(MemoryError::NotAvailable);
         }
 
-        // GraphRAG-rs handles persistence internally
-        debug!("Persisting GraphRAG storage");
+        // Global memories
+        {
+            let cache = self.global_memories.read().await;
+            let path = self.config.storage_path.join("global").join("memories.json");
+            if let Ok(json) = serde_json::to_string_pretty(&*cache) {
+                std::fs::write(&path, json).map_err(|e| {
+                    MemoryError::StorageError(format!("Failed to persist global memories: {}", e))
+                })?;
+            }
+        }
+
+        // Project memories
+        {
+            let cache = self.project_memories.read().await;
+            for (hash, memories) in cache.iter() {
+                let dir = self.config.storage_path.join("projects").join(hash);
+                std::fs::create_dir_all(&dir).ok();
+                let path = dir.join("memories.json");
+                if let Ok(json) = serde_json::to_string_pretty(memories) {
+                    std::fs::write(&path, json).map_err(|e| {
+                        MemoryError::StorageError(format!(
+                            "Failed to persist project memories: {}",
+                            e
+                        ))
+                    })?;
+                }
+            }
+        }
+
+        debug!("Persisted all memories to disk");
         Ok(())
     }
 
@@ -328,8 +621,7 @@ impl MemoryBackend for GraphRAGClient {
     }
 }
 
-/// Simple MD5 hash for project path hashing.
-/// Using a simple implementation to avoid additional dependencies.
+/// Simple hash for project path hashing.
 fn md5_hash(data: &[u8]) -> u128 {
     use sha2::{Digest, Sha256};
     let mut hasher = Sha256::new();
@@ -349,6 +641,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let config = GraphRAGConfig {
             storage_path: temp_dir.path().to_path_buf(),
+            openai_api_key: None, // Disable OpenAI for tests
             ..Default::default()
         };
 
@@ -361,6 +654,7 @@ mod tests {
         let temp_dir = tempdir().unwrap();
         let config = GraphRAGConfig {
             storage_path: temp_dir.path().to_path_buf(),
+            openai_api_key: None,
             ..Default::default()
         };
 
@@ -375,27 +669,84 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn test_index_and_retrieve() {
+    async fn test_index_and_retrieve_without_openai() {
         let temp_dir = tempdir().unwrap();
         let config = GraphRAGConfig {
             storage_path: temp_dir.path().to_path_buf(),
             similarity_threshold: 0.0, // Accept all for testing
+            openai_api_key: None,      // Use keyword similarity
             ..Default::default()
         };
 
         let client = GraphRAGClient::new(config).unwrap();
 
         let item = MemoryItem {
-            content: "Test memory content".to_string(),
-            tags: vec!["test".to_string()],
+            content: "We decided to use singleton pattern for database connections".to_string(),
+            tags: vec!["decision".to_string(), "architecture".to_string()],
             metadata: None,
         };
 
         // Index should succeed
         client.index_item(item, None).await.unwrap();
 
-        // Retrieve (will be empty until graphrag-rs is integrated)
-        let results = client.retrieve("test", None, 5).await.unwrap();
-        assert!(results.is_empty()); // Expected until real implementation
+        // Retrieve with matching keywords
+        let results = client.retrieve("database singleton", None, 5).await.unwrap();
+        assert!(!results.is_empty());
+        assert!(results[0].content.contains("singleton"));
+    }
+
+    #[tokio::test]
+    async fn test_persistence() {
+        let temp_dir = tempdir().unwrap();
+        let config = GraphRAGConfig {
+            storage_path: temp_dir.path().to_path_buf(),
+            openai_api_key: None,
+            similarity_threshold: 0.0,
+            ..Default::default()
+        };
+
+        // Create and populate
+        {
+            let client = GraphRAGClient::new(config.clone()).unwrap();
+            let item = MemoryItem {
+                content: "Test memory for persistence".to_string(),
+                tags: vec!["test".to_string()],
+                metadata: None,
+            };
+            client.index_item(item, None).await.unwrap();
+            client.persist().await.unwrap();
+        }
+
+        // Reload and verify
+        {
+            let client = GraphRAGClient::new(config).unwrap();
+            client.load_from_disk().await.unwrap();
+            let results = client.list(None, None, 10).await.unwrap();
+            assert!(!results.is_empty());
+            assert!(results[0].content.contains("persistence"));
+        }
+    }
+
+    #[test]
+    fn test_keyword_similarity() {
+        let score = GraphRAGClient::keyword_similarity(
+            "database connection pooling",
+            "We use connection pooling for our database to improve performance",
+        );
+        assert!(score > 0.5);
+
+        let score_low =
+            GraphRAGClient::keyword_similarity("unrelated query", "something completely different");
+        assert!(score_low < 0.3);
+    }
+
+    #[test]
+    fn test_cosine_similarity() {
+        let a = vec![1.0, 0.0, 0.0];
+        let b = vec![1.0, 0.0, 0.0];
+        assert!((GraphRAGClient::cosine_similarity(&a, &b) - 1.0).abs() < 0.001);
+
+        let c = vec![0.0, 1.0, 0.0];
+        assert!(GraphRAGClient::cosine_similarity(&a, &c).abs() < 0.001);
     }
 }

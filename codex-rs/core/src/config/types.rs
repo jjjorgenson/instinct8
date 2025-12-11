@@ -576,6 +576,12 @@ pub struct MemoryBackendConfig {
     /// Defaults to 0.7.
     #[serde(default = "default_project_weight")]
     pub project_weight: f32,
+
+    /// OpenAI embedding model to use.
+    /// Defaults to "text-embedding-3-small" (cheapest, good quality).
+    /// Alternative: "text-embedding-3-large" for higher quality.
+    #[serde(default = "default_embedding_model")]
+    pub embedding_model: String,
 }
 
 const fn default_max_retrieved_nodes() -> usize {
@@ -583,11 +589,15 @@ const fn default_max_retrieved_nodes() -> usize {
 }
 
 const fn default_similarity_threshold() -> f32 {
-    0.7
+    0.5
 }
 
 const fn default_project_weight() -> f32 {
     0.7
+}
+
+fn default_embedding_model() -> String {
+    "text-embedding-3-small".to_string()
 }
 
 #[cfg(test)]

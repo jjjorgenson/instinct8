@@ -582,6 +582,35 @@ impl Session {
         }
         let state = SessionState::new(session_configuration.clone());
 
+        // Initialize memory backend if enabled
+        let memory_backend: Option<Arc<dyn crate::memory_backend::MemoryBackend>> =
+            if config.memory_backend.enabled {
+                // Get OpenAI API key from environment
+                let api_key = std::env::var("OPENAI_API_KEY").ok();
+                match crate::memory_backend::GraphRAGClient::from_config(
+                    &config.memory_backend,
+                    api_key,
+                ) {
+                    Ok(client) => {
+                        let client = Arc::new(client);
+                        // Load existing memories in background
+                        let client_clone = Arc::clone(&client);
+                        tokio::spawn(async move {
+                            if let Err(e) = client_clone.load_from_disk().await {
+                                tracing::warn!("Failed to load memories from disk: {}", e);
+                            }
+                        });
+                        Some(client)
+                    }
+                    Err(e) => {
+                        tracing::warn!("Failed to initialize memory backend: {}", e);
+                        None
+                    }
+                }
+            } else {
+                None
+            };
+
         let services = SessionServices {
             mcp_connection_manager: Arc::new(RwLock::new(McpConnectionManager::default())),
             mcp_startup_cancellation_token: CancellationToken::new(),
@@ -594,7 +623,7 @@ impl Session {
             otel_event_manager,
             models_manager: Arc::clone(&models_manager),
             tool_approvals: Mutex::new(ApprovalStore::default()),
-            memory_backend: None, // TODO: Initialize from config when graphrag feature enabled
+            memory_backend,
         };
 
         let sess = Arc::new(Session {
