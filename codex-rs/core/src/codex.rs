@@ -594,6 +594,7 @@ impl Session {
             otel_event_manager,
             models_manager: Arc::clone(&models_manager),
             tool_approvals: Mutex::new(ApprovalStore::default()),
+            memory_backend: None, // TODO: Initialize from config when graphrag feature enabled
         };
 
         let sess = Arc::new(Session {
@@ -2894,6 +2895,7 @@ mod tests {
             otel_event_manager: otel_event_manager.clone(),
             models_manager,
             tool_approvals: Mutex::new(ApprovalStore::default()),
+            memory_backend: None,
         };
 
         let turn_context = Session::make_turn_context(
@@ -2976,6 +2978,7 @@ mod tests {
             otel_event_manager: otel_event_manager.clone(),
             models_manager,
             tool_approvals: Mutex::new(ApprovalStore::default()),
+            memory_backend: None,
         };
 
         let turn_context = Arc::new(Session::make_turn_context(
