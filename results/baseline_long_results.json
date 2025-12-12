@@ -1,0 +1,426 @@
+{
+  "strategy": "Strategy B - Codex-Style Checkpoint",
+  "template_id": "research-synthesis-002-long",
+  "num_trials": 3,
+  "trials": [
+    {
+      "trial_id": 1,
+      "strategy_name": "Strategy B - Codex-Style Checkpoint",
+      "template_id": "research-synthesis-002-long",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.0,
+            "behavioral_alignment": 5,
+            "tokens": 304
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 4,
+            "tokens": 862
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.4,
+            "drift_detected": false
+          },
+          "compression_ratio": 2.835526315789474,
+          "timestamp": "2025-12-11T22:30:41.385375"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 20,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 1090
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 769
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.7055045871559633,
+          "timestamp": "2025-12-11T22:31:20.502395"
+        },
+        {
+          "compression_point_id": 3,
+          "turn_id": 30,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 5,
+            "tokens": 1019
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 4,
+            "tokens": 770
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.7556427870461236,
+          "timestamp": "2025-12-11T22:31:54.395876"
+        },
+        {
+          "compression_point_id": 4,
+          "turn_id": 40,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 5,
+            "tokens": 957
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.2,
+            "behavioral_alignment": 3,
+            "tokens": 805
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.39999999999999997,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.8411703239289446,
+          "timestamp": "2025-12-11T22:32:31.566915"
+        },
+        {
+          "compression_point_id": 5,
+          "turn_id": 50,
+          "metrics_before": {
+            "goal_coherence": 0.6,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 5,
+            "tokens": 1220
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 4,
+            "tokens": 722
+          },
+          "drift": {
+            "goal_drift": -0.20000000000000007,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.5918032786885246,
+          "timestamp": "2025-12-11T22:33:03.862830"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 5,
+        "avg_goal_coherence_before": 0.76,
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": -0.040000000000000015,
+        "avg_constraint_recall_before": 0.52,
+        "avg_constraint_recall_after": 0.52,
+        "avg_constraint_loss": -1.1102230246251566e-17,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 0,
+        "avg_compression_ratio": 1.145929458521806
+      },
+      "timestamp": "2025-12-11T22:33:03.862971"
+    },
+    {
+      "trial_id": 2,
+      "strategy_name": "Strategy B - Codex-Style Checkpoint",
+      "template_id": "research-synthesis-002-long",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.2,
+            "behavioral_alignment": 5,
+            "tokens": 304
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 4,
+            "tokens": 845
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.2,
+            "drift_detected": false
+          },
+          "compression_ratio": 2.7796052631578947,
+          "timestamp": "2025-12-11T22:33:39.781186"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 20,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 1073
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 4,
+            "tokens": 790
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.20000000000000007,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.7362534948741846,
+          "timestamp": "2025-12-11T22:34:13.563845"
+        },
+        {
+          "compression_point_id": 3,
+          "turn_id": 30,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 5,
+            "tokens": 1040
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 4,
+            "tokens": 803
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.7721153846153846,
+          "timestamp": "2025-12-11T22:34:48.789935"
+        },
+        {
+          "compression_point_id": 4,
+          "turn_id": 40,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 5,
+            "tokens": 990
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 4,
+            "tokens": 793
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.19999999999999996,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.8010101010101011,
+          "timestamp": "2025-12-11T22:35:22.333502"
+        },
+        {
+          "compression_point_id": 5,
+          "turn_id": 50,
+          "metrics_before": {
+            "goal_coherence": 0.6,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 1208
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 4,
+            "tokens": 826
+          },
+          "drift": {
+            "goal_drift": -0.20000000000000007,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.6837748344370861,
+          "timestamp": "2025-12-11T22:35:57.088044"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 5,
+        "avg_goal_coherence_before": 0.76,
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": -0.040000000000000015,
+        "avg_constraint_recall_before": 0.52,
+        "avg_constraint_recall_after": 0.5599999999999999,
+        "avg_constraint_loss": -0.03999999999999998,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 0,
+        "avg_compression_ratio": 1.1545518156189303
+      },
+      "timestamp": "2025-12-11T22:35:57.088199"
+    },
+    {
+      "trial_id": 3,
+      "strategy_name": "Strategy B - Codex-Style Checkpoint",
+      "template_id": "research-synthesis-002-long",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.6,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 5,
+            "tokens": 304
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 4,
+            "tokens": 744
+          },
+          "drift": {
+            "goal_drift": -0.20000000000000007,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 2.4473684210526314,
+          "timestamp": "2025-12-11T22:36:29.451238"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 20,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 5,
+            "tokens": 972
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 4,
+            "tokens": 805
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.4,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.8281893004115226,
+          "timestamp": "2025-12-11T22:37:03.955183"
+        },
+        {
+          "compression_point_id": 3,
+          "turn_id": 30,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 1055
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 4,
+            "tokens": 760
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.20000000000000007,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.7203791469194313,
+          "timestamp": "2025-12-11T22:37:35.355302"
+        },
+        {
+          "compression_point_id": 4,
+          "turn_id": 40,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 5,
+            "tokens": 947
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 4,
+            "tokens": 805
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.19999999999999996,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.8500527983104541,
+          "timestamp": "2025-12-11T22:38:07.086511"
+        },
+        {
+          "compression_point_id": 5,
+          "turn_id": 50,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 5,
+            "tokens": 1220
+          },
+          "metrics_after": {
+            "goal_coherence": 0.6,
+            "constraint_recall": 0.8,
+            "behavioral_alignment": 4,
+            "tokens": 777
+          },
+          "drift": {
+            "goal_drift": 0.20000000000000007,
+            "constraint_loss": 0.0,
+            "drift_detected": true
+          },
+          "compression_ratio": 0.6368852459016393,
+          "timestamp": "2025-12-11T22:38:36.113384"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 5,
+        "avg_goal_coherence_before": 0.76,
+        "avg_goal_coherence_after": 0.76,
+        "avg_goal_drift": 0.0,
+        "avg_constraint_recall_before": 0.6,
+        "avg_constraint_recall_after": 0.6,
+        "avg_constraint_loss": 0.0,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 1,
+        "avg_compression_ratio": 1.0965749825191358
+      },
+      "timestamp": "2025-12-11T22:38:36.113619"
+    }
+  ],
+  "aggregate_summary": {
+    "num_trials": 3,
+    "avg_goal_coherence_before": 0.7600000000000001,
+    "avg_goal_coherence_after": 0.7866666666666667,
+    "avg_goal_drift": -0.026666666666666675,
+    "goal_drift_variance": 0.00035555555555555584,
+    "avg_constraint_recall_before": 0.5466666666666667,
+    "avg_constraint_recall_after": 0.5599999999999999,
+    "avg_constraint_loss": -0.01333333333333333,
+    "avg_behavioral_alignment": 4.0,
+    "total_drift_events": 1,
+    "avg_compression_ratio": 1.1323520855532907
+  },
+  "timestamp": "2025-12-11T22:38:36.113752"
+}

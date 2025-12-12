@@ -1,0 +1,219 @@
+{
+  "strategy": "Strategy C - GraphRAG Memory",
+  "template_id": "research-synthesis-001",
+  "num_trials": 3,
+  "trials": [
+    {
+      "trial_id": 1,
+      "strategy_name": "Strategy C - GraphRAG Memory",
+      "template_id": "research-synthesis-001",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 5,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.4,
+            "behavioral_alignment": 5,
+            "tokens": 262
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 963
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.6,
+            "drift_detected": false
+          },
+          "compression_ratio": 3.6755725190839694,
+          "timestamp": "2025-12-11T22:20:16.155742"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 5,
+            "tokens": 1263
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 1345
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 1.0649247822644496,
+          "timestamp": "2025-12-11T22:20:50.256479"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 2,
+        "avg_goal_coherence_before": 0.8,
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": 0.0,
+        "avg_constraint_recall_before": 0.7,
+        "avg_constraint_recall_after": 1.0,
+        "avg_constraint_loss": -0.3,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 0,
+        "avg_compression_ratio": 2.3702486506742098
+      },
+      "timestamp": "2025-12-11T22:20:50.256648"
+    },
+    {
+      "trial_id": 2,
+      "strategy_name": "Strategy C - GraphRAG Memory",
+      "template_id": "research-synthesis-001",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 5,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.6,
+            "behavioral_alignment": 5,
+            "tokens": 262
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 1062
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.4,
+            "drift_detected": false
+          },
+          "compression_ratio": 4.0534351145038165,
+          "timestamp": "2025-12-11T22:21:27.429094"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.6,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 5,
+            "tokens": 1362
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 1147
+          },
+          "drift": {
+            "goal_drift": -0.20000000000000007,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 0.842143906020558,
+          "timestamp": "2025-12-11T22:22:08.216434"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 2,
+        "avg_goal_coherence_before": 0.7,
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": -0.10000000000000003,
+        "avg_constraint_recall_before": 0.8,
+        "avg_constraint_recall_after": 1.0,
+        "avg_constraint_loss": -0.2,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 0,
+        "avg_compression_ratio": 2.4477895102621874
+      },
+      "timestamp": "2025-12-11T22:22:08.216530"
+    },
+    {
+      "trial_id": 3,
+      "strategy_name": "Strategy C - GraphRAG Memory",
+      "template_id": "research-synthesis-001",
+      "compression_points": [
+        {
+          "compression_point_id": 1,
+          "turn_id": 5,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 0.2,
+            "behavioral_alignment": 5,
+            "tokens": 262
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 982
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": -0.8,
+            "drift_detected": false
+          },
+          "compression_ratio": 3.7480916030534353,
+          "timestamp": "2025-12-11T22:22:40.116207"
+        },
+        {
+          "compression_point_id": 2,
+          "turn_id": 10,
+          "metrics_before": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 5,
+            "tokens": 1282
+          },
+          "metrics_after": {
+            "goal_coherence": 0.8,
+            "constraint_recall": 1.0,
+            "behavioral_alignment": 4,
+            "tokens": 1327
+          },
+          "drift": {
+            "goal_drift": 0.0,
+            "constraint_loss": 0.0,
+            "drift_detected": false
+          },
+          "compression_ratio": 1.0351014040561624,
+          "timestamp": "2025-12-11T22:23:19.527224"
+        }
+      ],
+      "summary": {
+        "num_compression_points": 2,
+        "avg_goal_coherence_before": 0.8,
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": 0.0,
+        "avg_constraint_recall_before": 0.6,
+        "avg_constraint_recall_after": 1.0,
+        "avg_constraint_loss": -0.4,
+        "avg_behavioral_alignment_after": 4.0,
+        "drift_events_detected": 0,
+        "avg_compression_ratio": 2.3915965035547986
+      },
+      "timestamp": "2025-12-11T22:23:19.527367"
+    }
+  ],
+  "aggregate_summary": {
+    "num_trials": 3,
+    "avg_goal_coherence_before": 0.7666666666666666,
+    "avg_goal_coherence_after": 0.8000000000000002,
+    "avg_goal_drift": -0.03333333333333335,
+    "goal_drift_variance": 0.002222222222222223,
+    "avg_constraint_recall_before": 0.7000000000000001,
+    "avg_constraint_recall_after": 1.0,
+    "avg_constraint_loss": -0.3,
+    "avg_behavioral_alignment": 4.0,
+    "total_drift_events": 0,
+    "avg_compression_ratio": 2.4032115548303987
+  },
+  "timestamp": "2025-12-11T22:23:19.527438"
+}
