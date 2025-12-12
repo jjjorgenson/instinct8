@@ -61,6 +61,21 @@ Run `codex` and select **Sign in with ChatGPT**. We recommend signing into your 
 
 You can also use Codex with an API key, but this requires [additional setup](./docs/authentication.md#usage-based-billing-alternative-use-an-openai-api-key). If you previously used an API key for usage-based billing, see the [migration steps](./docs/authentication.md#migrating-from-usage-based-billing-api-key). If you're having trouble with login, please comment on [this issue](https://github.com/openai/codex/issues/1243).
 
+### Context Compression & Long Sessions
+
+Long coding sessions can exceed the context window, triggering automatic compression. This experimental branch includes a **GraphRAG-enhanced compression strategy** that better preserves goals and constraints across compression cycles.
+
+**Results** (50-turn conversations, 5 compression points):
+| Strategy | Constraint Recall | Drift Events |
+|----------|------------------|--------------|
+| Baseline (Codex) | 56% | 1 |
+| **GraphRAG** | **100%** | **0** |
+
+See the full [Compression Evaluation Framework](./docs/compression-evaluation.md) documentation to:
+- Run baseline vs GraphRAG evaluations
+- Create custom test templates
+- Implement new compression strategies
+
 ### Model Context Protocol (MCP)
 
 Codex can access MCP servers. To configure them, refer to the [config docs](./docs/config.md#mcp_servers).
@@ -96,6 +111,10 @@ See the [Execpolicy quickstart](./docs/execpolicy.md) to set up rules that gover
 - [**Advanced**](./docs/advanced.md)
   - [Tracing / verbose logging](./docs/advanced.md#tracing--verbose-logging)
   - [Model Context Protocol (MCP)](./docs/advanced.md#model-context-protocol-mcp)
+- [**Compression Evaluation**](./docs/compression-evaluation.md) *(experimental)*
+  - [Compression strategies](./docs/compression-evaluation.md#compression-strategies)
+  - [Running evaluations](./docs/compression-evaluation.md#quick-start)
+  - [Creating custom templates](./docs/compression-evaluation.md#creating-custom-templates)
 - [**Zero data retention (ZDR)**](./docs/zdr.md)
 - [**Contributing**](./docs/contributing.md)
 - [**Install & build**](./docs/install.md)
