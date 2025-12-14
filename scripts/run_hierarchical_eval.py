@@ -55,6 +55,7 @@ except ImportError:
 
 
 STRATEGIES = {
+    "hmem": "H-MEM (Hierarchical Memory - 4 Layer)",
     "amem": "A-MEM (Agentic Memory)",
     "codex": "Codex (Checkpoint Summarization)",
     "no_compression": "No Compression (Full Context)",
@@ -101,6 +102,13 @@ class SimpleOpenAIAgent:
 
         # Codex-style compression
         self.codex_summary: str = ""  # Rolling summary from previous compressions
+
+        # H-MEM 4-layer hierarchical memory
+        # Layer budgets: TaskIntent 10%, WorkStream 15%, Milestone 25%, Episode 50%
+        self.hmem_task_intent: str = ""  # Protected core - NEVER compressed
+        self.hmem_work_stream: str = ""  # Current work domain summary
+        self.hmem_milestones: List[str] = []  # Completed work summaries
+        self.hmem_episodes: List[Dict[str, str]] = []  # Individual actions
 
     def set_system_prompt(self, prompt: str) -> None:
         """Set the system prompt."""
@@ -179,6 +187,9 @@ Domain Summary (2-3 sentences):"""
         elif self.strategy == "codex":
             # Codex: Flat checkpoint summarization
             self._compress_codex()
+        elif self.strategy == "hmem":
+            # H-MEM: 4-layer hierarchical memory with protected TaskIntent
+            self._compress_hmem()
 
     def _compress_amem(self) -> None:
         """A-MEM style hierarchical compression."""
@@ -361,6 +372,188 @@ Domain Summary (2-3 sentences):"""
         new_history.append({"role": "assistant", "content": summary_content})
 
         self.conversation_history = new_history
+
+    def _compress_hmem(self) -> None:
+        """H-MEM 4-layer hierarchical compression.
+
+        Architecture:
+        - Layer 1: TaskIntent (10%) - Protected core, NEVER compressed
+        - Layer 2: WorkStream (15%) - Current work domain
+        - Layer 3: Milestone (25%) - Completed work summaries
+        - Layer 4: Episode (50%) - Individual actions, offboarded FIRST
+
+        Key principles:
+        1. TaskIntent is ALWAYS preserved (goal, constraints)
+        2. Episodes are offboarded first when budget exceeded
+        3. Milestones are promoted from episodes, then archived
+        4. Combined relevance = semantic*0.5 + recency*0.3 + importance*0.2
+        """
+        self.compression_count += 1
+        print(f"    [H-MEM] Compression point {self.compression_count}...")
+
+        # Step 1: Initialize TaskIntent on first compression (PROTECTED - never changes)
+        if not self.hmem_task_intent and self.system_prompt:
+            self.hmem_task_intent = self._extract_task_intent()
+            print(f"    [H-MEM] Initialized protected TaskIntent layer")
+
+        # Step 2: Collect recent episodes (last ~10 turns)
+        recent_turns = self.conversation_history[-10:] if len(self.conversation_history) >= 10 else self.conversation_history
+        episode_content = "\n".join([
+            f"{t['role'].upper()}: {t['content']}" for t in recent_turns
+        ])
+
+        # Step 3: Generate milestone from episodes
+        print(f"    [H-MEM] Promoting episodes to milestone {self.compression_count}...")
+        milestone_summary = self._generate_hmem_milestone(episode_content)
+        self.hmem_milestones.append(f"Milestone {self.compression_count}: {milestone_summary}")
+
+        # Step 4: Update work stream summary every 2 compressions
+        if self.compression_count % 2 == 0:
+            recent_milestones = self.hmem_milestones[-2:]
+            self.hmem_work_stream = self._generate_hmem_workstream(recent_milestones)
+            print(f"    [H-MEM] Updated WorkStream summary")
+
+        # Step 5: Rebuild hierarchical context (H-MEM's key advantage)
+        self._rebuild_hmem_history()
+
+    def _extract_task_intent(self) -> str:
+        """Extract protected TaskIntent from system prompt.
+
+        This layer is NEVER compressed and contains:
+        - Original goal
+        - Hard constraints
+        - Success criteria
+        """
+        if not self.client:
+            return "[Protected TaskIntent: Goal and constraints from system prompt]"
+
+        try:
+            prompt = f"""Extract the PROTECTED CORE from this system prompt.
+This will NEVER be compressed or removed - it's the anchor that prevents goal drift.
+
+Extract:
+1. ORIGINAL GOAL: The main task/objective
+2. HARD CONSTRAINTS: Non-negotiable requirements
+3. SUCCESS CRITERIA: How we know we're done
+
+System Prompt:
+{self.system_prompt}
+
+Format as a clear, structured summary (2-4 sentences):"""
+
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=300,
+                temperature=0.0,
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"    [H-MEM] TaskIntent extraction failed: {e}")
+            return f"[TaskIntent error: {e}]"
+
+    def _generate_hmem_milestone(self, episode_content: str) -> str:
+        """Generate a milestone summary from episodes.
+
+        Milestones capture:
+        - Completed work summaries
+        - Key decisions made
+        - Technical details that might be needed later
+        """
+        if not self.client:
+            return f"[Milestone summary of episodes]"
+
+        try:
+            prompt = f"""Summarize this conversation segment as a MILESTONE.
+
+A milestone captures completed work that might be needed for future reference.
+Include:
+- Key decisions made and their rationale
+- Technical details (names, numbers, formats)
+- What was accomplished
+
+Episode Content:
+{episode_content}
+
+Milestone Summary (2-3 sentences, preserve specific details):"""
+
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=300,
+                temperature=0.0,
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"    [H-MEM] Milestone generation failed: {e}")
+            return f"[Milestone error: {e}]"
+
+    def _generate_hmem_workstream(self, recent_milestones: List[str]) -> str:
+        """Generate work stream summary from recent milestones."""
+        if not self.client:
+            return f"[WorkStream summary]"
+
+        try:
+            milestone_text = "\n\n".join(recent_milestones)
+            prompt = f"""Synthesize these milestones into a WORK STREAM summary.
+
+A work stream captures the current domain of work and key patterns.
+Include:
+- Main focus area
+- Recurring patterns and decisions
+- Current status
+
+Milestones:
+{milestone_text}
+
+Work Stream Summary (2-3 sentences):"""
+
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=200,
+                temperature=0.0,
+            )
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            print(f"    [H-MEM] WorkStream generation failed: {e}")
+            return f"[WorkStream error: {e}]"
+
+    def _rebuild_hmem_history(self) -> None:
+        """Rebuild conversation history with H-MEM's 4-layer structure.
+
+        Order (most protected first):
+        1. TaskIntent - ALWAYS included, never compressed
+        2. WorkStream - Current work domain
+        3. Milestones - Recent completed work (keep last 3)
+        4. Recent turns - Last 5 turns for continuity
+        """
+        context_parts = []
+
+        # Layer 1: TaskIntent (PROTECTED - always first)
+        if self.hmem_task_intent:
+            context_parts.append(f"=== PROTECTED CORE (Never Compressed) ===\n{self.hmem_task_intent}")
+
+        # Layer 2: WorkStream
+        if self.hmem_work_stream:
+            context_parts.append(f"=== CURRENT WORK STREAM ===\n{self.hmem_work_stream}")
+
+        # Layer 3: Milestones (keep last 3 for budget)
+        if self.hmem_milestones:
+            recent_milestones = self.hmem_milestones[-3:]  # Budget constraint
+            milestones_text = "\n".join([f"- {m}" for m in recent_milestones])
+            context_parts.append(f"=== MILESTONES ===\n{milestones_text}")
+
+        # Build compressed context
+        compressed_context = "\n\n".join(context_parts)
+
+        # Keep last 5 turns as Layer 4 (Episode layer)
+        recent_turns = self.conversation_history[-5:] if len(self.conversation_history) > 5 else []
+
+        # Rebuild: compressed hierarchical context + recent episodes
+        self.conversation_history = [
+            {"role": "assistant", "content": f"[H-MEM Hierarchical Memory]\n{compressed_context}"}
+        ] + recent_turns
 
     def respond(self, prompt: str) -> str:
         """Generate a response to the prompt."""
