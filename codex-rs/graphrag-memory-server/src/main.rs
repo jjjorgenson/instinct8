@@ -33,7 +33,7 @@ use tracing_subscriber::EnvFilter;
 use codex_core::memory_backend::{GraphRAGClient, MemoryBackend, MemoryItem, RetrievedContext};
 
 const CHANNEL_CAPACITY: usize = 128;
-const INVALID_REQUEST_ERROR_CODE: i32 = -32600;
+const INVALID_REQUEST_ERROR_CODE: i64 = -32600;
 
 // Tool parameter schemas
 
@@ -529,6 +529,8 @@ fn create_memory_store_tool() -> Tool {
             required: Some(vec!["content".to_string()]),
         },
         annotations: None,
+        output_schema: None,
+        title: None,
     }
 }
 
@@ -559,6 +561,8 @@ fn create_memory_query_tool() -> Tool {
             required: Some(vec!["query".to_string()]),
         },
         annotations: None,
+        output_schema: None,
+        title: None,
     }
 }
 
@@ -590,6 +594,8 @@ fn create_memory_list_tool() -> Tool {
             required: None,
         },
         annotations: None,
+        output_schema: None,
+        title: None,
     }
 }
 
