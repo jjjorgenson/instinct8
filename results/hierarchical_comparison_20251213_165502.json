@@ -1,0 +1,35 @@
+{
+  "timestamp": "20251213_165502",
+  "strategies": {
+    "codex": {
+      "weighted_score": 0.5488690476190476,
+      "domain_recall": 0.7380952380952381,
+      "category_recall": 0.419047619047619,
+      "episode_recall": 0.3125,
+      "retrieval_precision": 0.8,
+      "reasoning_fidelity": 0.6875,
+      "hierarchy_drift": 0.42559523809523814,
+      "behavioral_alignment": 0.75
+    },
+    "recency": {
+      "weighted_score": 0.6775793650793651,
+      "domain_recall": 0.746031746031746,
+      "category_recall": 0.4523809523809524,
+      "episode_recall": 0.7083333333333333,
+      "retrieval_precision": 0.8,
+      "reasoning_fidelity": 0.7,
+      "hierarchy_drift": 0.037698412698412787,
+      "behavioral_alignment": 0.8500000000000001
+    },
+    "first_last": {
+      "weighted_score": 0.7023888888888888,
+      "domain_recall": 0.8412698412698413,
+      "category_recall": 0.5238095238095238,
+      "episode_recall": 0.6666666666666666,
+      "retrieval_precision": 0.7799999999999999,
+      "reasoning_fidelity": 0.7875,
+      "hierarchy_drift": 0.17460317460317465,
+      "behavioral_alignment": 0.8
+    }
+  }
+}

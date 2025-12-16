@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T14:33:16.317795",
+    "strategies": [
+      "a_codex"
+    ],
+    "datasets": [
+      "locomo"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": {
+        "name": "Strategy A: Codex Baseline",
+        "description": "OpenAI Codex-style checkpoint compaction (unedited baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "AgentConfig.__init__() got an unexpected keyword argument 'temperature'. Did you mean 'temperature_c5'?"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}

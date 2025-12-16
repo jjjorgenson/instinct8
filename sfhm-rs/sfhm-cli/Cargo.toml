@@ -1,0 +1,21 @@
+[package]
+name = "sfhm-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "CLI for Salience-First Hierarchical Memory"
+
+[[bin]]
+name = "sfhm"
+path = "src/main.rs"
+
+[dependencies]
+sfhm-core = { path = "../sfhm-core" }
+tokio.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true

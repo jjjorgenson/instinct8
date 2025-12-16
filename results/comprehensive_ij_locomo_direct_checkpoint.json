@@ -1,0 +1,206 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T12:09:55.979703",
+    "strategies": [
+      "i_hmem"
+    ],
+    "datasets": [
+      "locomo"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 1,
+          "metrics": {
+            "exact_match": {
+              "mean": 0.005025125628140704,
+              "std": 0.0708881205008336,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "f1": {
+              "mean": 0.18760346142528703,
+              "std": 0.17109092604112427,
+              "median": 0.1568627450980392,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "rouge1_f": {
+              "mean": 0.18846234946649176,
+              "std": 0.1754446326262959,
+              "median": 0.15384615384615383,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "rouge2_f": {
+              "mean": 0.09676434162607275,
+              "std": 0.15512277699297833,
+              "median": 0.015503875968992248,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "rougeL_f": {
+              "mean": 0.171242783779342,
+              "std": 0.16763611774639928,
+              "median": 0.12244897959183673,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "bleu1": {
+              "mean": 0.11264771645817971,
+              "std": 0.12708033329106982,
+              "median": 0.07894736842105263,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "bleu2": {
+              "mean": 0.0766161224363297,
+              "std": 0.1174861611544206,
+              "median": 0.03361463227264072,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "bleu3": {
+              "mean": 0.05839692280727021,
+              "std": 0.10956438674924057,
+              "median": 0.016478774754660887,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "bleu4": {
+              "mean": 0.04542015712069435,
+              "std": 0.10089184466941925,
+              "median": 0.011103047724581823,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 199
+            },
+            "bert_precision": {
+              "mean": 0.8342580097404557,
+              "std": 0.033460944634626406,
+              "median": 0.8340122103691101,
+              "min": 0.7606045603752136,
+              "max": 0.9999998211860657,
+              "count": 199
+            },
+            "bert_recall": {
+              "mean": 0.8698074886547261,
+              "std": 0.0480624478006559,
+              "median": 0.8742163777351379,
+              "min": 0.7546775341033936,
+              "max": 0.9999998211860657,
+              "count": 199
+            },
+            "bert_f1": {
+              "mean": 0.8513666717850383,
+              "std": 0.03788768030819506,
+              "median": 0.852379322052002,
+              "min": 0.7660621404647827,
+              "max": 0.9999998211860657,
+              "count": 199
+            },
+            "meteor": {
+              "mean": 0.23760351688209028,
+              "std": 0.2338587065175708,
+              "median": 0.1724137931034483,
+              "min": 0.0,
+              "max": 0.9995,
+              "count": 199
+            },
+            "sbert_similarity": {
+              "mean": 0.39593209168082805,
+              "std": 0.20397394100890698,
+              "median": 0.4018927216529846,
+              "min": -0.013134634122252464,
+              "max": 0.9999998807907104,
+              "count": 199
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_exact_match": 0.005025125628140704,
+        "avg_f1": 0.18760346142528703,
+        "avg_rouge1_f": 0.18846234946649176,
+        "avg_rouge2_f": 0.09676434162607275,
+        "avg_rougeL_f": 0.171242783779342,
+        "avg_bleu1": 0.11264771645817971,
+        "avg_bleu2": 0.0766161224363297,
+        "avg_bleu3": 0.05839692280727021,
+        "avg_bleu4": 0.04542015712069435,
+        "avg_bert_precision": 0.8342580097404557,
+        "avg_bert_recall": 0.8698074886547261,
+        "avg_bert_f1": 0.8513666717850383,
+        "avg_meteor": 0.23760351688209028,
+        "avg_sbert_similarity": 0.39593209168082805
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_exact_match": [
+      "i_hmem"
+    ],
+    "avg_f1": [
+      "i_hmem"
+    ],
+    "avg_rouge1_f": [
+      "i_hmem"
+    ],
+    "avg_rouge2_f": [
+      "i_hmem"
+    ],
+    "avg_rougeL_f": [
+      "i_hmem"
+    ],
+    "avg_bleu1": [
+      "i_hmem"
+    ],
+    "avg_bleu2": [
+      "i_hmem"
+    ],
+    "avg_bleu3": [
+      "i_hmem"
+    ],
+    "avg_bleu4": [
+      "i_hmem"
+    ],
+    "avg_bert_precision": [
+      "i_hmem"
+    ],
+    "avg_bert_recall": [
+      "i_hmem"
+    ],
+    "avg_bert_f1": [
+      "i_hmem"
+    ],
+    "avg_meteor": [
+      "i_hmem"
+    ],
+    "avg_sbert_similarity": [
+      "i_hmem"
+    ]
+  },
+  "statistical_comparisons": []
+}

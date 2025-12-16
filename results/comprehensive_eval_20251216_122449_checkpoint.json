@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-16T12:24:49.663907",
+    "strategies": [
+      "b_naive"
+    ],
+    "datasets": [
+      "templates"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": {
+        "name": "Strategy B: Naive Summarization",
+        "description": "Simple summarization with NO goal/constraint protection (true baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.8352272727272727,
+              "std": 0.16908006441274553
+            },
+            "constraint_recall": {
+              "mean": 0.7954545454545454,
+              "std": 0.16651508258194728
+            },
+            "compression_ratio": {
+              "mean": 0.07610230148208764,
+              "std": 0.10120110277444815
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 0.8352272727272727,
+        "avg_constraint_recall": 0.7954545454545454,
+        "avg_compression_ratio": 0.07610230148208764
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence": [
+      "b_naive"
+    ],
+    "avg_constraint_recall": [
+      "b_naive"
+    ],
+    "avg_compression_ratio": [
+      "b_naive"
+    ]
+  },
+  "statistical_comparisons": []
+}

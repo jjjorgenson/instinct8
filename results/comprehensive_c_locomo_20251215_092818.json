@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T09:28:18.467803",
+    "strategies": [
+      "c_amem"
+    ],
+    "datasets": [
+      "locomo"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "c_amem": {
+      "strategy_name": "c_amem",
+      "strategy_info": {
+        "name": "Strategy C: A-MEM",
+        "description": "Agentic memory with hybrid retrieval (BM25 + semantic)",
+        "category": "memory"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 1,
+          "metrics": {
+            "exact_match": {
+              "mean": 0.005025125628140704,
+              "std": 0.0,
+              "ci_lower": 0.005025125628140704,
+              "ci_upper": 0.005025125628140704,
+              "n": 1
+            },
+            "f1": {
+              "mean": 0.19766680115431032,
+              "std": 0.0,
+              "ci_lower": 0.19766680115431032,
+              "ci_upper": 0.19766680115431032,
+              "n": 1
+            },
+            "rouge1_f": {
+              "mean": 0.19497367314575825,
+              "std": 0.0,
+              "ci_lower": 0.19497367314575825,
+              "ci_upper": 0.19497367314575825,
+              "n": 1
+            },
+            "rouge2_f": {
+              "mean": 0.10284568901394699,
+              "std": 0.0,
+              "ci_lower": 0.10284568901394699,
+              "ci_upper": 0.10284568901394699,
+              "n": 1
+            },
+            "rougeL_f": {
+              "mean": 0.17702322038988919,
+              "std": 0.0,
+              "ci_lower": 0.17702322038988919,
+              "ci_upper": 0.17702322038988919,
+              "n": 1
+            },
+            "bleu1": {
+              "mean": 0.11699796595536048,
+              "std": 0.0,
+              "ci_lower": 0.11699796595536048,
+              "ci_upper": 0.11699796595536048,
+              "n": 1
+            },
+            "bleu2": {
+              "mean": 0.08083046623012723,
+              "std": 0.0,
+              "ci_lower": 0.08083046623012723,
+              "ci_upper": 0.08083046623012723,
+              "n": 1
+            },
+            "bleu3": {
+              "mean": 0.06158209857910291,
+              "std": 0.0,
+              "ci_lower": 0.06158209857910291,
+              "ci_upper": 0.06158209857910291,
+              "n": 1
+            },
+            "bleu4": {
+              "mean": 0.04720364514906624,
+              "std": 0.0,
+              "ci_lower": 0.04720364514906624,
+              "ci_upper": 0.04720364514906624,
+              "n": 1
+            },
+            "bert_precision": {
+              "mean": 0.8346448616566171,
+              "std": 0.0,
+              "ci_lower": 0.8346448616566171,
+              "ci_upper": 0.8346448616566171,
+              "n": 1
+            },
+            "bert_recall": {
+              "mean": 0.8711290337532209,
+              "std": 0.0,
+              "ci_lower": 0.8711290337532209,
+              "ci_upper": 0.8711290337532209,
+              "n": 1
+            },
+            "bert_f1": {
+              "mean": 0.852210607760316,
+              "std": 0.0,
+              "ci_lower": 0.852210607760316,
+              "ci_upper": 0.852210607760316,
+              "n": 1
+            },
+            "meteor": {
+              "mean": 0.24905857997093217,
+              "std": 0.0,
+              "ci_lower": 0.24905857997093217,
+              "ci_upper": 0.24905857997093217,
+              "n": 1
+            },
+            "sbert_similarity": {
+              "mean": 0.4009348521417809,
+              "std": 0.0,
+              "ci_lower": 0.4009348521417809,
+              "ci_upper": 0.4009348521417809,
+              "n": 1
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_exact_match": 0.005025125628140704,
+        "avg_f1": 0.19766680115431032,
+        "avg_rouge1_f": 0.19497367314575825,
+        "avg_rouge2_f": 0.10284568901394699,
+        "avg_rougeL_f": 0.17702322038988919,
+        "avg_bleu1": 0.11699796595536048,
+        "avg_bleu2": 0.08083046623012723,
+        "avg_bleu3": 0.06158209857910291,
+        "avg_bleu4": 0.04720364514906624,
+        "avg_bert_precision": 0.8346448616566171,
+        "avg_bert_recall": 0.8711290337532209,
+        "avg_bert_f1": 0.852210607760316,
+        "avg_meteor": 0.24905857997093217,
+        "avg_sbert_similarity": 0.4009348521417809
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_exact_match": [
+      "c_amem"
+    ],
+    "avg_f1": [
+      "c_amem"
+    ],
+    "avg_rouge1_f": [
+      "c_amem"
+    ],
+    "avg_rouge2_f": [
+      "c_amem"
+    ],
+    "avg_rougeL_f": [
+      "c_amem"
+    ],
+    "avg_bleu1": [
+      "c_amem"
+    ],
+    "avg_bleu2": [
+      "c_amem"
+    ],
+    "avg_bleu3": [
+      "c_amem"
+    ],
+    "avg_bleu4": [
+      "c_amem"
+    ],
+    "avg_bert_precision": [
+      "c_amem"
+    ],
+    "avg_bert_recall": [
+      "c_amem"
+    ],
+    "avg_bert_f1": [
+      "c_amem"
+    ],
+    "avg_meteor": [
+      "c_amem"
+    ],
+    "avg_sbert_similarity": [
+      "c_amem"
+    ]
+  },
+  "statistical_comparisons": []
+}

@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T10:12:09.553280",
+    "strategies": [
+      "e_hybrid"
+    ],
+    "datasets": [
+      "locomo"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "e_hybrid": {
+      "strategy_name": "e_hybrid",
+      "strategy_info": {
+        "name": "Strategy E: Hybrid GraphRAG",
+        "description": "Knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 1,
+          "metrics": {
+            "exact_match": {
+              "mean": 0.005025125628140704,
+              "std": 0.0,
+              "ci_lower": 0.005025125628140704,
+              "ci_upper": 0.005025125628140704,
+              "n": 1
+            },
+            "f1": {
+              "mean": 0.19806995362827198,
+              "std": 0.0,
+              "ci_lower": 0.19806995362827198,
+              "ci_upper": 0.19806995362827198,
+              "n": 1
+            },
+            "rouge1_f": {
+              "mean": 0.19558807110630091,
+              "std": 0.0,
+              "ci_lower": 0.19558807110630091,
+              "ci_upper": 0.19558807110630091,
+              "n": 1
+            },
+            "rouge2_f": {
+              "mean": 0.10039900799359244,
+              "std": 0.0,
+              "ci_lower": 0.10039900799359244,
+              "ci_upper": 0.10039900799359244,
+              "n": 1
+            },
+            "rougeL_f": {
+              "mean": 0.17693849133588166,
+              "std": 0.0,
+              "ci_lower": 0.17693849133588166,
+              "ci_upper": 0.17693849133588166,
+              "n": 1
+            },
+            "bleu1": {
+              "mean": 0.11599797814626364,
+              "std": 0.0,
+              "ci_lower": 0.11599797814626364,
+              "ci_upper": 0.11599797814626364,
+              "n": 1
+            },
+            "bleu2": {
+              "mean": 0.07938350647813187,
+              "std": 0.0,
+              "ci_lower": 0.07938350647813187,
+              "ci_upper": 0.07938350647813187,
+              "n": 1
+            },
+            "bleu3": {
+              "mean": 0.059571707065531665,
+              "std": 0.0,
+              "ci_lower": 0.059571707065531665,
+              "ci_upper": 0.059571707065531665,
+              "n": 1
+            },
+            "bleu4": {
+              "mean": 0.0450464003783174,
+              "std": 0.0,
+              "ci_lower": 0.0450464003783174,
+              "ci_upper": 0.0450464003783174,
+              "n": 1
+            },
+            "bert_precision": {
+              "mean": 0.8348173005896398,
+              "std": 0.0,
+              "ci_lower": 0.8348173005896398,
+              "ci_upper": 0.8348173005896398,
+              "n": 1
+            },
+            "bert_recall": {
+              "mean": 0.8708769569245215,
+              "std": 0.0,
+              "ci_lower": 0.8708769569245215,
+              "ci_upper": 0.8708769569245215,
+              "n": 1
+            },
+            "bert_f1": {
+              "mean": 0.8521750594303635,
+              "std": 0.0,
+              "ci_lower": 0.8521750594303635,
+              "ci_upper": 0.8521750594303635,
+              "n": 1
+            },
+            "meteor": {
+              "mean": 0.24978669091931868,
+              "std": 0.0,
+              "ci_lower": 0.24978669091931868,
+              "ci_upper": 0.24978669091931868,
+              "n": 1
+            },
+            "sbert_similarity": {
+              "mean": 0.39660490264607534,
+              "std": 0.0,
+              "ci_lower": 0.39660490264607534,
+              "ci_upper": 0.39660490264607534,
+              "n": 1
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_exact_match": 0.005025125628140704,
+        "avg_f1": 0.19806995362827198,
+        "avg_rouge1_f": 0.19558807110630091,
+        "avg_rouge2_f": 0.10039900799359244,
+        "avg_rougeL_f": 0.17693849133588166,
+        "avg_bleu1": 0.11599797814626364,
+        "avg_bleu2": 0.07938350647813187,
+        "avg_bleu3": 0.059571707065531665,
+        "avg_bleu4": 0.0450464003783174,
+        "avg_bert_precision": 0.8348173005896398,
+        "avg_bert_recall": 0.8708769569245215,
+        "avg_bert_f1": 0.8521750594303635,
+        "avg_meteor": 0.24978669091931868,
+        "avg_sbert_similarity": 0.39660490264607534
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_exact_match": [
+      "e_hybrid"
+    ],
+    "avg_f1": [
+      "e_hybrid"
+    ],
+    "avg_rouge1_f": [
+      "e_hybrid"
+    ],
+    "avg_rouge2_f": [
+      "e_hybrid"
+    ],
+    "avg_rougeL_f": [
+      "e_hybrid"
+    ],
+    "avg_bleu1": [
+      "e_hybrid"
+    ],
+    "avg_bleu2": [
+      "e_hybrid"
+    ],
+    "avg_bleu3": [
+      "e_hybrid"
+    ],
+    "avg_bleu4": [
+      "e_hybrid"
+    ],
+    "avg_bert_precision": [
+      "e_hybrid"
+    ],
+    "avg_bert_recall": [
+      "e_hybrid"
+    ],
+    "avg_bert_f1": [
+      "e_hybrid"
+    ],
+    "avg_meteor": [
+      "e_hybrid"
+    ],
+    "avg_sbert_similarity": [
+      "e_hybrid"
+    ]
+  },
+  "statistical_comparisons": []
+}

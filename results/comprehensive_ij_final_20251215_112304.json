@@ -1,0 +1,613 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T11:23:04.753864",
+    "strategies": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "templates",
+      "coding",
+      "hierarchical"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.990909090909091,
+              "std": 0.02022599587389728
+            },
+            "constraint_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "compression_ratio": {
+              "mean": 0.15024450525852898,
+              "std": 0.1899925371291933
+            }
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.95,
+              "std": 0.09999999999999998,
+              "median": 1.0,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.09999999999999998,
+              "std": 0.11547005383792512,
+              "median": -0.09999999999999998,
+              "min": -0.19999999999999996,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 3.6005404213418895,
+              "std": 2.153444434837835,
+              "median": 3.749692118226601,
+              "min": 0.8327137546468402,
+              "max": 6.070063694267516,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 32.16587301587302,
+              "std": 4.159395242468404,
+              "median": 31.333333333333332,
+              "min": 28.485714285714284,
+              "max": 36.67857142857143,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.41269841269841273,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.041666666666666664,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.15000000000000002,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.18353174603174607,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 0.990909090909091,
+        "avg_constraint_recall": 1.0,
+        "avg_compression_ratio": 1.8753924633002093,
+        "avg_goal_coherence_after": 0.95,
+        "avg_goal_drift": -0.09999999999999998,
+        "avg_constraint_recall_after": 1.0,
+        "avg_syntax_validity": 1.0,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.0,
+        "avg_token_efficiency": 32.16587301587302,
+        "avg_compression_retention": 0.0,
+        "avg_domain_recall": 0.41269841269841273,
+        "avg_category_recall": 0.041666666666666664,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.15000000000000002,
+        "avg_hierarchy_drift": 0.18353174603174607
+      },
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "constraint_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "compression_ratio": {
+              "mean": 0.12914208768503602,
+              "std": 0.17963218971437858
+            }
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.95,
+              "std": 0.09999999999999998,
+              "median": 1.0,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.09999999999999998,
+              "std": 0.19999999999999996,
+              "median": -0.19999999999999996,
+              "min": -0.19999999999999996,
+              "max": 0.19999999999999996,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 3.953529895199197,
+              "std": 2.589367100703106,
+              "median": 3.8723830049261085,
+              "min": 0.865531914893617,
+              "max": 7.203821656050955,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 35.103968253968254,
+              "std": 6.916074613351507,
+              "median": 31.942857142857143,
+              "min": 30.333333333333332,
+              "max": 43.035714285714285,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.41269841269841273,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.18353174603174607,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 1.0,
+        "avg_constraint_recall": 1.0,
+        "avg_compression_ratio": 2.0413359914421165,
+        "avg_goal_coherence_after": 0.95,
+        "avg_goal_drift": -0.09999999999999998,
+        "avg_constraint_recall_after": 1.0,
+        "avg_syntax_validity": 1.0,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.0,
+        "avg_token_efficiency": 35.103968253968254,
+        "avg_compression_retention": 0.0,
+        "avg_domain_recall": 0.41269841269841273,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.1,
+        "avg_hierarchy_drift": 0.18353174603174607
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence": [
+      "j_graphrag_rs",
+      "i_hmem"
+    ],
+    "avg_constraint_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_compression_ratio": [
+      "j_graphrag_rs",
+      "i_hmem"
+    ],
+    "avg_goal_coherence_after": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_goal_drift": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_constraint_recall_after": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_syntax_validity": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_test_pass_rate": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_ast_similarity": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_code_embedding_similarity": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_requirements_met": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_token_efficiency": [
+      "j_graphrag_rs",
+      "i_hmem"
+    ],
+    "avg_compression_retention": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_domain_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_category_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_episode_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_reasoning_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_hierarchy_drift": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ]
+  },
+  "statistical_comparisons": [
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence",
+      "value_a": 0.990909090909091,
+      "value_b": 1.0,
+      "difference": -0.009090909090909038,
+      "cohens_d": -0.009132324886081516,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.8753924633002093,
+      "value_b": 2.0413359914421165,
+      "difference": -0.16594352814190727,
+      "cohens_d": -0.08465983423541364,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.95,
+      "value_b": 0.95,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.09999999999999998,
+      "value_b": -0.09999999999999998,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 32.16587301587302,
+      "value_b": 35.103968253968254,
+      "difference": -2.9380952380952365,
+      "cohens_d": -0.08726932625762825,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.41269841269841273,
+      "value_b": 0.41269841269841273,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.041666666666666664,
+      "value_b": 0.0,
+      "difference": 0.041666666666666664,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.15000000000000002,
+      "value_b": 0.1,
+      "difference": 0.05000000000000002,
+      "cohens_d": 0.39223227027636814,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.18353174603174607,
+      "value_b": 0.18353174603174607,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    }
+  ]
+}

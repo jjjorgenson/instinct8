@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-16T13:19:35.738905",
+    "strategies": [
+      "g_selective_salience",
+      "k_sfhm"
+    ],
+    "datasets": [
+      "hierarchical"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.8285714285714285,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.8541666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.6,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.14583333333333337,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.8285714285714285,
+        "avg_episode_recall": 0.8541666666666666,
+        "avg_reasoning_recall": 0.6,
+        "avg_hierarchy_drift": 0.14583333333333337
+      },
+      "statistical_summary": {}
+    },
+    "k_sfhm": {
+      "strategy_name": "k_sfhm",
+      "strategy_info": {
+        "name": "Strategy K: SFHM",
+        "description": "Salience-First Hierarchical Memory with 5-layer architecture and Agent-as-Judge",
+        "category": "salience"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.9333333333333332,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.7642857142857142,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.7708333333333333,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.475,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.16249999999999998,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.9333333333333332,
+        "avg_category_recall": 0.7642857142857142,
+        "avg_episode_recall": 0.7708333333333333,
+        "avg_reasoning_recall": 0.475,
+        "avg_hierarchy_drift": 0.16249999999999998
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_domain_recall": [
+      "g_selective_salience",
+      "k_sfhm"
+    ],
+    "avg_category_recall": [
+      "g_selective_salience",
+      "k_sfhm"
+    ],
+    "avg_episode_recall": [
+      "g_selective_salience",
+      "k_sfhm"
+    ],
+    "avg_reasoning_recall": [
+      "g_selective_salience",
+      "k_sfhm"
+    ],
+    "avg_hierarchy_drift": [
+      "k_sfhm",
+      "g_selective_salience"
+    ]
+  },
+  "statistical_comparisons": []
+}

@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T11:09:42.318191",
+    "strategies": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "templates"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "[Errno 32] Broken pipe"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "[Errno 32] Broken pipe"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}

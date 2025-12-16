@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T09:14:55.908750",
+    "strategies": [
+      "h_amem_protected"
+    ],
+    "datasets": [
+      "locomo",
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}

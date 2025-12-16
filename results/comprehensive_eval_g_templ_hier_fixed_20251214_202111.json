@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T20:21:09.333723",
+    "strategies": [
+      "g_selective_salience"
+    ],
+    "datasets": [
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "constraint_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "behavioral_alignment": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "reasoning_fidelity": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 0.0,
+        "avg_constraint_recall": 0.0,
+        "avg_behavioral_alignment": 0.0,
+        "avg_domain_recall": 0.0,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.0,
+        "avg_reasoning_fidelity": 0.0
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence": [
+      "g_selective_salience"
+    ],
+    "avg_constraint_recall": [
+      "g_selective_salience"
+    ],
+    "avg_behavioral_alignment": [
+      "g_selective_salience"
+    ],
+    "avg_domain_recall": [
+      "g_selective_salience"
+    ],
+    "avg_category_recall": [
+      "g_selective_salience"
+    ],
+    "avg_episode_recall": [
+      "g_selective_salience"
+    ],
+    "avg_reasoning_fidelity": [
+      "g_selective_salience"
+    ]
+  },
+  "statistical_comparisons": []
+}

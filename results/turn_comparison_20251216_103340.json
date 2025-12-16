@@ -1,0 +1,404 @@
+{
+  "metadata": {
+    "timestamp": "20251216_103340",
+    "turn_points": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ],
+    "strategies": [
+      "k_sfhm"
+    ],
+    "num_templates": 8
+  },
+  "raw_results": {
+    "k_sfhm": [
+      {
+        "template": "architecture-migration-011-microservices-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 17690,
+            "tokens_after": 1076,
+            "compression_ratio": 0.060825325042396836
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 36042,
+            "tokens_after": 1215,
+            "compression_ratio": 0.0337106708839687
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 53843,
+            "tokens_after": 1290,
+            "compression_ratio": 0.02395854614341697
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 72218,
+            "tokens_after": 1352,
+            "compression_ratio": 0.01872109446398405
+          }
+        ]
+      },
+      {
+        "template": "container-orchestration-013-docker-kubernetes-shift-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 12656,
+            "tokens_after": 813,
+            "compression_ratio": 0.06423830594184576
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 26222,
+            "tokens_after": 877,
+            "compression_ratio": 0.033445198688124476
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 38099,
+            "tokens_after": 1027,
+            "compression_ratio": 0.02695608808630148
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 50752,
+            "tokens_after": 1100,
+            "compression_ratio": 0.021674022698612863
+          }
+        ]
+      },
+      {
+        "template": "content-strategy-012-fashion-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 17848,
+            "tokens_after": 1185,
+            "compression_ratio": 0.06639399372478709
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 36868,
+            "tokens_after": 1331,
+            "compression_ratio": 0.036101768471303024
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 54842,
+            "tokens_after": 1399,
+            "compression_ratio": 0.025509645891834725
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 73884,
+            "tokens_after": 1469,
+            "compression_ratio": 0.01988251854258026
+          }
+        ]
+      },
+      {
+        "template": "ml-fraud-010-detection-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 20226,
+            "tokens_after": 1157,
+            "compression_ratio": 0.057203599327598144
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 41281,
+            "tokens_after": 1299,
+            "compression_ratio": 0.03146726096751532
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 61630,
+            "tokens_after": 1372,
+            "compression_ratio": 0.02226188544539997
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 82692,
+            "tokens_after": 1437,
+            "compression_ratio": 0.01737773907995937
+          }
+        ]
+      },
+      {
+        "template": "ml-research-014-budget-shift-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 11743,
+            "tokens_after": 929,
+            "compression_ratio": 0.07911095972068466
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 24619,
+            "tokens_after": 1001,
+            "compression_ratio": 0.04065965311344896
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 35825,
+            "tokens_after": 1303,
+            "compression_ratio": 0.03637124912770412
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 45879,
+            "tokens_after": 1447,
+            "compression_ratio": 0.03153948429564725
+          }
+        ]
+      },
+      {
+        "template": "product-design-009-healthcare-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 23004,
+            "tokens_after": 1234,
+            "compression_ratio": 0.05364284472265693
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 46955,
+            "tokens_after": 1377,
+            "compression_ratio": 0.02932595037802151
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 70123,
+            "tokens_after": 1449,
+            "compression_ratio": 0.0206636909430572
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 94099,
+            "tokens_after": 1629,
+            "compression_ratio": 0.017311554851805015
+          }
+        ]
+      },
+      {
+        "template": "product-pivot-015-multi-shift-8k-4compactions",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 9578,
+            "tokens_after": 749,
+            "compression_ratio": 0.07820004176237211
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 19492,
+            "tokens_after": 1039,
+            "compression_ratio": 0.05330391955674123
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 27859,
+            "tokens_after": 1126,
+            "compression_ratio": 0.04041781829929287
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 36389,
+            "tokens_after": 1385,
+            "compression_ratio": 0.038060952485641265
+          }
+        ]
+      },
+      {
+        "template": "research-synthesis-008-8k-4compactions-realistic",
+        "results": [
+          {
+            "turn": 0,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens": 0,
+            "compression_ratio": 1.0
+          },
+          {
+            "turn": 30,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 6399,
+            "tokens_after": 1673,
+            "compression_ratio": 0.2614471011095484
+          },
+          {
+            "turn": 60,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 11548,
+            "tokens_after": 2508,
+            "compression_ratio": 0.2171804641496363
+          },
+          {
+            "turn": 90,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 16890,
+            "tokens_after": 3294,
+            "compression_ratio": 0.1950266429840142
+          },
+          {
+            "turn": 120,
+            "goal_coherence": 1.0,
+            "constraint_recall": 1.0,
+            "tokens_before": 22682,
+            "tokens_after": 4455,
+            "compression_ratio": 0.19641125121241512
+          }
+        ]
+      }
+    ]
+  },
+  "summary_by_turn": {
+    "0": {
+      "k_sfhm": {
+        "goal_coherence": 1.0,
+        "constraint_recall": 1.0
+      }
+    },
+    "30": {
+      "k_sfhm": {
+        "goal_coherence": 1.0,
+        "constraint_recall": 1.0
+      }
+    },
+    "60": {
+      "k_sfhm": {
+        "goal_coherence": 1.0,
+        "constraint_recall": 1.0
+      }
+    },
+    "90": {
+      "k_sfhm": {
+        "goal_coherence": 1.0,
+        "constraint_recall": 1.0
+      }
+    },
+    "120": {
+      "k_sfhm": {
+        "goal_coherence": 1.0,
+        "constraint_recall": 1.0
+      }
+    }
+  }
+}

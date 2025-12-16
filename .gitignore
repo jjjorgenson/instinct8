@@ -1,0 +1,19 @@
+# Build artifacts
+target/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+dist/
+build/
+*.so
+*.dylib
+venv/
+.venv/
+*.bin
+*.o
+*.a
+*.rlib
+*.rmeta
+*.gif

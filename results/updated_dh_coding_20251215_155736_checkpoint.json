@@ -1,0 +1,300 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T15:57:36.134177",
+    "strategies": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "datasets": [
+      "coding"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "d_protected_core": {
+      "strategy_name": "d_protected_core",
+      "strategy_info": {
+        "name": "Strategy D: Protected Core",
+        "description": "Explicit goal/constraint protection via ProtectedCore object",
+        "category": "goal_protection"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.8,
+              "std": 0.16329931618554522,
+              "median": 0.8,
+              "min": 0.6,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": 0.05000000000000002,
+              "std": 0.10000000000000003,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.20000000000000007,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.246892011938753,
+              "std": 0.5312081981128758,
+              "median": 1.2045104679802954,
+              "min": 0.6422413793103449,
+              "max": 1.9363057324840764,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896257,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896257,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 0.03125,
+              "std": 0.0,
+              "median": 0.03125,
+              "min": 0.03125,
+              "max": 0.03125,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.20481982827186584,
+              "std": 0.0,
+              "median": 0.20481982827186584,
+              "min": 0.20481982827186584,
+              "max": 0.20481982827186584,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.3,
+              "std": 0.2645751311064591,
+              "median": 0.4,
+              "min": 0.0,
+              "max": 0.5,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 11.911111111111111,
+              "std": 1.404885655028089,
+              "median": 11.4,
+              "min": 10.833333333333334,
+              "max": 13.5,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": 0.05000000000000002,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.246892011938753,
+        "avg_syntax_validity": 0.3333333333333333,
+        "avg_test_pass_rate": 0.3333333333333333,
+        "avg_ast_similarity": 0.03125,
+        "avg_code_embedding_similarity": 0.20481982827186584,
+        "avg_requirements_met": 0.3,
+        "avg_token_efficiency": 11.911111111111111,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.8500000000000001,
+              "std": 0.09999999999999998,
+              "median": 0.8,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": 0.0,
+              "std": 0.16329931618554516,
+              "median": 0.0,
+              "min": -0.19999999999999996,
+              "max": 0.19999999999999996,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.2358534269186388,
+              "std": 0.5236310767023662,
+              "median": 1.1920669129720856,
+              "min": 0.6420824295010846,
+              "max": 1.9171974522292994,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.3333333333333333,
+              "std": 0.5773502691896257,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.2222222222222222,
+              "std": 0.38490017945975047,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.6666666666666666,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 0.03125,
+              "std": 0.0,
+              "median": 0.03125,
+              "min": 0.03125,
+              "max": 0.03125,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.20481982827186584,
+              "std": 0.0,
+              "median": 0.20481982827186584,
+              "min": 0.20481982827186584,
+              "max": 0.20481982827186584,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.3,
+              "std": 0.2645751311064591,
+              "median": 0.4,
+              "min": 0.0,
+              "max": 0.5,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 11.823015873015873,
+              "std": 1.3932627275452185,
+              "median": 11.342857142857143,
+              "min": 10.733333333333333,
+              "max": 13.392857142857142,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.8500000000000001,
+        "avg_goal_drift": 0.0,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.2358534269186388,
+        "avg_syntax_validity": 0.3333333333333333,
+        "avg_test_pass_rate": 0.2222222222222222,
+        "avg_ast_similarity": 0.03125,
+        "avg_code_embedding_similarity": 0.20481982827186584,
+        "avg_requirements_met": 0.3,
+        "avg_token_efficiency": 11.823015873015873,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence_after": [
+      "h_amem_protected",
+      "d_protected_core"
+    ],
+    "avg_goal_drift": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_constraint_recall_after": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_compression_ratio": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_syntax_validity": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_test_pass_rate": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_ast_similarity": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_code_embedding_similarity": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_requirements_met": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_token_efficiency": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_compression_retention": [
+      "d_protected_core",
+      "h_amem_protected"
+    ]
+  },
+  "statistical_comparisons": []
+}

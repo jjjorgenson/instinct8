@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T09:15:52.736878",
+    "strategies": [
+      "c_amem"
+    ],
+    "datasets": [
+      "locomo",
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "c_amem": {
+      "strategy_name": "c_amem",
+      "strategy_info": {
+        "name": "Strategy C: A-MEM",
+        "description": "Agentic memory with hybrid retrieval (BM25 + semantic)",
+        "category": "memory"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "Could not import A-mem utils. Ensure A-mem dependencies are installed: No module named 'rouge_score'"
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "syntax_validity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "ci_lower": 0.11663272976875305,
+              "ci_upper": 0.11663272976875305,
+              "n": 1
+            },
+            "requirements_met": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "token_efficiency": {
+              "mean": 8.443650793650795,
+              "std": 1.2467107138107305,
+              "ci_lower": 7.266666666666667,
+              "ci_upper": 9.75,
+              "n": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.9409090909090909,
+              "std": 0.07687061147858071
+            },
+            "constraint_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "compression_ratio": {
+              "mean": 0.058443478016424126,
+              "std": 0.08596817305599928
+            }
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.41269841269841273,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.18353174603174607,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_syntax_validity": 1.0,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.0,
+        "avg_token_efficiency": 8.443650793650795,
+        "avg_compression_retention": 0.0,
+        "avg_goal_coherence": 0.9409090909090909,
+        "avg_constraint_recall": 1.0,
+        "avg_compression_ratio": 0.058443478016424126,
+        "avg_domain_recall": 0.41269841269841273,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.1,
+        "avg_hierarchy_drift": 0.18353174603174607
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_syntax_validity": [
+      "c_amem"
+    ],
+    "avg_test_pass_rate": [
+      "c_amem"
+    ],
+    "avg_ast_similarity": [
+      "c_amem"
+    ],
+    "avg_code_embedding_similarity": [
+      "c_amem"
+    ],
+    "avg_requirements_met": [
+      "c_amem"
+    ],
+    "avg_token_efficiency": [
+      "c_amem"
+    ],
+    "avg_compression_retention": [
+      "c_amem"
+    ],
+    "avg_goal_coherence": [
+      "c_amem"
+    ],
+    "avg_constraint_recall": [
+      "c_amem"
+    ],
+    "avg_compression_ratio": [
+      "c_amem"
+    ],
+    "avg_domain_recall": [
+      "c_amem"
+    ],
+    "avg_category_recall": [
+      "c_amem"
+    ],
+    "avg_episode_recall": [
+      "c_amem"
+    ],
+    "avg_reasoning_recall": [
+      "c_amem"
+    ],
+    "avg_hierarchy_drift": [
+      "c_amem"
+    ]
+  },
+  "statistical_comparisons": []
+}

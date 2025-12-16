@@ -1,0 +1,2779 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T13:35:03.211494",
+    "strategies": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "f_keyframe",
+      "g_selective_salience",
+      "h_amem_protected",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "hierarchical"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": {
+        "name": "Strategy A: Codex Baseline",
+        "description": "OpenAI Codex-style checkpoint compaction (unedited baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.8380952380952381,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.6452380952380953,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.75,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.4,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.08809523809523812,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.8380952380952381,
+        "avg_category_recall": 0.6452380952380953,
+        "avg_episode_recall": 0.75,
+        "avg_reasoning_recall": 0.4,
+        "avg_hierarchy_drift": 0.08809523809523812
+      },
+      "statistical_summary": {}
+    },
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": {
+        "name": "Strategy B: Naive Summarization",
+        "description": "Simple summarization with NO goal/constraint protection (true baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.7857142857142857,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.3976190476190476,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.375,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.4375,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.4107142857142857,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.7857142857142857,
+        "avg_category_recall": 0.3976190476190476,
+        "avg_episode_recall": 0.375,
+        "avg_reasoning_recall": 0.4375,
+        "avg_hierarchy_drift": 0.4107142857142857
+      },
+      "statistical_summary": {}
+    },
+    "c_amem": {
+      "strategy_name": "c_amem",
+      "strategy_info": {
+        "name": "Strategy C: A-MEM",
+        "description": "Agentic memory with hybrid retrieval (BM25 + semantic)",
+        "category": "memory"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.5714285714285715,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.14583333333333331,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1625,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.4255952380952382,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.5714285714285715,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.14583333333333331,
+        "avg_reasoning_recall": 0.1625,
+        "avg_hierarchy_drift": 0.4255952380952382
+      },
+      "statistical_summary": {}
+    },
+    "d_protected_core": {
+      "strategy_name": "d_protected_core",
+      "strategy_info": {
+        "name": "Strategy D: Protected Core",
+        "description": "Explicit goal/constraint protection via ProtectedCore object",
+        "category": "goal_protection"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.3,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.225,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.7708333333333334,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.3,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.225,
+        "avg_hierarchy_drift": 0.7708333333333334
+      },
+      "statistical_summary": {}
+    },
+    "e_hybrid": {
+      "strategy_name": "e_hybrid",
+      "strategy_info": {
+        "name": "Strategy E: Hybrid GraphRAG",
+        "description": "Knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.5714285714285715,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1625,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.3422619047619049,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.5714285714285715,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.1625,
+        "avg_hierarchy_drift": 0.3422619047619049
+      },
+      "statistical_summary": {}
+    },
+    "f_keyframe": {
+      "strategy_name": "f_keyframe",
+      "strategy_info": {
+        "name": "Strategy F: Keyframe",
+        "description": "Periodic snapshots (keyframes) of goal state",
+        "category": "goal_protection"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.3,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.225,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.7708333333333334,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.3,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.225,
+        "avg_hierarchy_drift": 0.7708333333333334
+      },
+      "statistical_summary": {}
+    },
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.8642857142857143,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.9375,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.5875,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.0625,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.8642857142857143,
+        "avg_episode_recall": 0.9375,
+        "avg_reasoning_recall": 0.5875,
+        "avg_hierarchy_drift": 0.0625
+      },
+      "statistical_summary": {}
+    },
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.3,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.225,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.7708333333333334,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.3,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.225,
+        "avg_hierarchy_drift": 0.7708333333333334
+      },
+      "statistical_summary": {}
+    },
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.5714285714285715,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.041666666666666664,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.15000000000000002,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.3422619047619049,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.5714285714285715,
+        "avg_category_recall": 0.041666666666666664,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.15000000000000002,
+        "avg_hierarchy_drift": 0.3422619047619049
+      },
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.5714285714285715,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.14583333333333331,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.4255952380952382,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.5714285714285715,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.14583333333333331,
+        "avg_reasoning_recall": 0.1,
+        "avg_hierarchy_drift": 0.4255952380952382
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_domain_recall": [
+      "d_protected_core",
+      "f_keyframe",
+      "g_selective_salience",
+      "h_amem_protected",
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "e_hybrid",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_category_recall": [
+      "g_selective_salience",
+      "a_codex",
+      "b_naive",
+      "d_protected_core",
+      "f_keyframe",
+      "h_amem_protected",
+      "i_hmem",
+      "c_amem",
+      "e_hybrid",
+      "j_graphrag_rs"
+    ],
+    "avg_episode_recall": [
+      "g_selective_salience",
+      "a_codex",
+      "b_naive",
+      "d_protected_core",
+      "e_hybrid",
+      "f_keyframe",
+      "h_amem_protected",
+      "i_hmem",
+      "c_amem",
+      "j_graphrag_rs"
+    ],
+    "avg_reasoning_recall": [
+      "g_selective_salience",
+      "b_naive",
+      "a_codex",
+      "d_protected_core",
+      "f_keyframe",
+      "h_amem_protected",
+      "c_amem",
+      "e_hybrid",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_hierarchy_drift": [
+      "d_protected_core",
+      "f_keyframe",
+      "h_amem_protected",
+      "c_amem",
+      "j_graphrag_rs",
+      "b_naive",
+      "e_hybrid",
+      "i_hmem",
+      "a_codex",
+      "g_selective_salience"
+    ]
+  },
+  "statistical_comparisons": [
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 0.7857142857142857,
+      "difference": 0.05238095238095242,
+      "cohens_d": 0.06448258802191614,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.3976190476190476,
+      "difference": 0.24761904761904768,
+      "cohens_d": 0.4620397240521544,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.375,
+      "difference": 0.375,
+      "cohens_d": 0.6324555320336759,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.4375,
+      "difference": -0.03749999999999998,
+      "cohens_d": -0.08946260188763293,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.4107142857142857,
+      "difference": -0.3226190476190476,
+      "cohens_d": -1.0861701636357421,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2666666666666666,
+      "cohens_d": 0.3717833362097012,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.0,
+      "difference": 0.6452380952380953,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.14583333333333331,
+      "difference": 0.6041666666666667,
+      "cohens_d": 1.1182833365555636,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.1625,
+      "difference": 0.23750000000000002,
+      "cohens_d": 0.7779440740807257,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.4255952380952382,
+      "difference": -0.3375000000000001,
+      "cohens_d": -1.09820117296576,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 1.0,
+      "difference": -0.16190476190476188,
+      "cohens_d": -0.17548635445505556,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.3,
+      "difference": 0.3452380952380953,
+      "cohens_d": 0.6861450527550932,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.22916666666666666,
+      "difference": 0.5208333333333334,
+      "cohens_d": 0.9392259459566806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.225,
+      "difference": 0.17500000000000002,
+      "cohens_d": 0.5392598510399418,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.7708333333333334,
+      "difference": -0.6827380952380953,
+      "cohens_d": -1.2444882511507354,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2666666666666666,
+      "cohens_d": 0.3717833362097012,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.0,
+      "difference": 0.6452380952380953,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.22916666666666666,
+      "difference": 0.5208333333333334,
+      "cohens_d": 0.9392259459566806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.1625,
+      "difference": 0.23750000000000002,
+      "cohens_d": 0.7779440740807257,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.3422619047619049,
+      "difference": -0.25416666666666676,
+      "cohens_d": -1.0170573632298607,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 1.0,
+      "difference": -0.16190476190476188,
+      "cohens_d": -0.17548635445505556,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.3,
+      "difference": 0.3452380952380953,
+      "cohens_d": 0.6861450527550932,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.22916666666666666,
+      "difference": 0.5208333333333334,
+      "cohens_d": 0.9392259459566806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.225,
+      "difference": 0.17500000000000002,
+      "cohens_d": 0.5392598510399418,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.7708333333333334,
+      "difference": -0.6827380952380953,
+      "cohens_d": -1.2444882511507354,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 1.0,
+      "difference": -0.16190476190476188,
+      "cohens_d": -0.17548635445505556,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.8642857142857143,
+      "difference": -0.21904761904761905,
+      "cohens_d": -0.28721265061138035,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.9375,
+      "difference": -0.1875,
+      "cohens_d": -0.2208630521496931,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.5875,
+      "difference": -0.1875,
+      "cohens_d": -0.373081234017469,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.0625,
+      "difference": 0.025595238095238115,
+      "cohens_d": 0.33511524286638633,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 1.0,
+      "difference": -0.16190476190476188,
+      "cohens_d": -0.17548635445505556,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.3,
+      "difference": 0.3452380952380953,
+      "cohens_d": 0.6861450527550932,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.22916666666666666,
+      "difference": 0.5208333333333334,
+      "cohens_d": 0.9392259459566806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.225,
+      "difference": 0.17500000000000002,
+      "cohens_d": 0.5392598510399418,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.7708333333333334,
+      "difference": -0.6827380952380953,
+      "cohens_d": -1.2444882511507354,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2666666666666666,
+      "cohens_d": 0.3717833362097012,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.041666666666666664,
+      "difference": 0.6035714285714286,
+      "cohens_d": 1.3201401703578368,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.22916666666666666,
+      "difference": 0.5208333333333334,
+      "cohens_d": 0.9392259459566806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.15000000000000002,
+      "difference": 0.25,
+      "cohens_d": 0.827605888602368,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.3422619047619049,
+      "difference": -0.25416666666666676,
+      "cohens_d": -1.0170573632298607,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.8380952380952381,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2666666666666666,
+      "cohens_d": 0.3717833362097012,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.6452380952380953,
+      "value_b": 0.0,
+      "difference": 0.6452380952380953,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.75,
+      "value_b": 0.14583333333333331,
+      "difference": 0.6041666666666667,
+      "cohens_d": 1.1182833365555636,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4,
+      "value_b": 0.1,
+      "difference": 0.30000000000000004,
+      "cohens_d": 1.0289915108550531,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.08809523809523812,
+      "value_b": 0.4255952380952382,
+      "difference": -0.3375000000000001,
+      "cohens_d": -1.09820117296576,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2142857142857142,
+      "cohens_d": 0.3119251469460217,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.0,
+      "difference": 0.3976190476190476,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.14583333333333331,
+      "difference": 0.22916666666666669,
+      "cohens_d": 0.8054772285320339,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.1625,
+      "difference": 0.275,
+      "cohens_d": 0.8333094209864274,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.4255952380952382,
+      "difference": -0.014880952380952495,
+      "cohens_d": -0.03558155628406093,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 1.0,
+      "difference": -0.2142857142857143,
+      "cohens_d": -0.2382904412368613,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.3,
+      "difference": 0.0976190476190476,
+      "cohens_d": 0.27716308595097855,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.14583333333333334,
+      "cohens_d": 0.46928106620779364,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.225,
+      "difference": 0.2125,
+      "cohens_d": 0.6108551087186254,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.7708333333333334,
+      "difference": -0.36011904761904767,
+      "cohens_d": -0.5830902112750312,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2142857142857142,
+      "cohens_d": 0.3119251469460217,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.0,
+      "difference": 0.3976190476190476,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.14583333333333334,
+      "cohens_d": 0.46928106620779364,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.1625,
+      "difference": 0.275,
+      "cohens_d": 0.8333094209864274,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.3422619047619049,
+      "difference": 0.06845238095238082,
+      "cohens_d": 0.18107149208503667,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 1.0,
+      "difference": -0.2142857142857143,
+      "cohens_d": -0.2382904412368613,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.3,
+      "difference": 0.0976190476190476,
+      "cohens_d": 0.27716308595097855,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.14583333333333334,
+      "cohens_d": 0.46928106620779364,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.225,
+      "difference": 0.2125,
+      "cohens_d": 0.6108551087186254,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.7708333333333334,
+      "difference": -0.36011904761904767,
+      "cohens_d": -0.5830902112750312,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 1.0,
+      "difference": -0.2142857142857143,
+      "cohens_d": -0.2382904412368613,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.8642857142857143,
+      "difference": -0.46666666666666673,
+      "cohens_d": -0.693706440930512,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.9375,
+      "difference": -0.5625,
+      "cohens_d": -0.7878385971583353,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.5875,
+      "difference": -0.15000000000000002,
+      "cohens_d": -0.2895983602343715,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.0625,
+      "difference": 0.3482142857142857,
+      "cohens_d": 1.1853610552944516,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 1.0,
+      "difference": -0.2142857142857143,
+      "cohens_d": -0.2382904412368613,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.3,
+      "difference": 0.0976190476190476,
+      "cohens_d": 0.27716308595097855,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.14583333333333334,
+      "cohens_d": 0.46928106620779364,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.225,
+      "difference": 0.2125,
+      "cohens_d": 0.6108551087186254,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.7708333333333334,
+      "difference": -0.36011904761904767,
+      "cohens_d": -0.5830902112750312,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2142857142857142,
+      "cohens_d": 0.3119251469460217,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.041666666666666664,
+      "difference": 0.3559523809523809,
+      "cohens_d": 1.2591231696350402,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.14583333333333334,
+      "cohens_d": 0.46928106620779364,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.15000000000000002,
+      "difference": 0.2875,
+      "cohens_d": 0.8791057279616535,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.3422619047619049,
+      "difference": 0.06845238095238082,
+      "cohens_d": 0.18107149208503667,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.7857142857142857,
+      "value_b": 0.5714285714285715,
+      "difference": 0.2142857142857142,
+      "cohens_d": 0.3119251469460217,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.3976190476190476,
+      "value_b": 0.0,
+      "difference": 0.3976190476190476,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.375,
+      "value_b": 0.14583333333333331,
+      "difference": 0.22916666666666669,
+      "cohens_d": 0.8054772285320339,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.4375,
+      "value_b": 0.1,
+      "difference": 0.3375,
+      "cohens_d": 1.0635362650712952,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4107142857142857,
+      "value_b": 0.4255952380952382,
+      "difference": -0.014880952380952495,
+      "cohens_d": -0.03558155628406093,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.3,
+      "difference": -0.3,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.22916666666666666,
+      "difference": -0.08333333333333334,
+      "cohens_d": -0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.225,
+      "difference": -0.0625,
+      "cohens_d": -0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.7708333333333334,
+      "difference": -0.3452380952380952,
+      "cohens_d": -0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.22916666666666666,
+      "difference": -0.08333333333333334,
+      "cohens_d": -0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.1625,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.3422619047619049,
+      "difference": 0.08333333333333331,
+      "cohens_d": 0.21578719782990538,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.3,
+      "difference": -0.3,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.22916666666666666,
+      "difference": -0.08333333333333334,
+      "cohens_d": -0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.225,
+      "difference": -0.0625,
+      "cohens_d": -0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.7708333333333334,
+      "difference": -0.3452380952380952,
+      "cohens_d": -0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.8642857142857143,
+      "difference": -0.8642857142857143,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.9375,
+      "difference": -0.7916666666666667,
+      "cohens_d": -1.18003317868462,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.5875,
+      "difference": -0.42500000000000004,
+      "cohens_d": -0.9860251439617607,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.0625,
+      "difference": 0.3630952380952382,
+      "cohens_d": 1.1937286260082147,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.3,
+      "difference": -0.3,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.22916666666666666,
+      "difference": -0.08333333333333334,
+      "cohens_d": -0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.225,
+      "difference": -0.0625,
+      "cohens_d": -0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.7708333333333334,
+      "difference": -0.3452380952380952,
+      "cohens_d": -0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.041666666666666664,
+      "difference": -0.041666666666666664,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.22916666666666666,
+      "difference": -0.08333333333333334,
+      "cohens_d": -0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.15000000000000002,
+      "difference": 0.012499999999999983,
+      "cohens_d": 0.07993607669774302,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.3422619047619049,
+      "difference": 0.08333333333333331,
+      "cohens_d": 0.21578719782990538,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.14583333333333331,
+      "value_b": 0.14583333333333331,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.1,
+      "difference": 0.0625,
+      "cohens_d": 0.46324105461207943,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4255952380952382,
+      "value_b": 0.4255952380952382,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.0,
+      "difference": 0.3,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.1625,
+      "difference": 0.0625,
+      "cohens_d": 0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.3422619047619049,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.3,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.225,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.7708333333333334,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.8642857142857143,
+      "difference": -0.5642857142857143,
+      "cohens_d": -0.8722760972073118,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.9375,
+      "difference": -0.7083333333333334,
+      "cohens_d": -1.0379562684835282,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.5875,
+      "difference": -0.36250000000000004,
+      "cohens_d": -0.814883268581055,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.0625,
+      "difference": 0.7083333333333334,
+      "cohens_d": 1.295296840191081,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.3,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.225,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.7708333333333334,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.041666666666666664,
+      "difference": 0.2583333333333333,
+      "cohens_d": 1.206216549743492,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.15000000000000002,
+      "difference": 0.07499999999999998,
+      "cohens_d": 0.3922322702763679,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.3422619047619049,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.0,
+      "difference": 0.3,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.14583333333333331,
+      "difference": 0.08333333333333334,
+      "cohens_d": 0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.1,
+      "difference": 0.125,
+      "cohens_d": 0.717958158617738,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.4255952380952382,
+      "difference": 0.3452380952380952,
+      "cohens_d": 0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.3,
+      "difference": -0.3,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.225,
+      "difference": -0.0625,
+      "cohens_d": -0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "f_keyframe",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.7708333333333334,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.8642857142857143,
+      "difference": -0.8642857142857143,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.9375,
+      "difference": -0.7083333333333334,
+      "cohens_d": -1.0379562684835282,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.5875,
+      "difference": -0.42500000000000004,
+      "cohens_d": -0.9860251439617607,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.0625,
+      "difference": 0.2797619047619049,
+      "cohens_d": 1.1371614883334766,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 1.0,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.3,
+      "difference": -0.3,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.225,
+      "difference": -0.0625,
+      "cohens_d": -0.318464877649241,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.7708333333333334,
+      "difference": -0.4285714285714285,
+      "cohens_d": -0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.041666666666666664,
+      "difference": -0.041666666666666664,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.15000000000000002,
+      "difference": 0.012499999999999983,
+      "cohens_d": 0.07993607669774302,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.3422619047619049,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.14583333333333331,
+      "difference": 0.08333333333333334,
+      "cohens_d": 0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.1,
+      "difference": 0.0625,
+      "cohens_d": 0.46324105461207943,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.4255952380952382,
+      "difference": -0.08333333333333331,
+      "cohens_d": -0.21578719782990538,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.8642857142857143,
+      "difference": -0.5642857142857143,
+      "cohens_d": -0.8722760972073118,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.9375,
+      "difference": -0.7083333333333334,
+      "cohens_d": -1.0379562684835282,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.5875,
+      "difference": -0.36250000000000004,
+      "cohens_d": -0.814883268581055,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.0625,
+      "difference": 0.7083333333333334,
+      "cohens_d": 1.295296840191081,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.3,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.225,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.7708333333333334,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.041666666666666664,
+      "difference": 0.2583333333333333,
+      "cohens_d": 1.206216549743492,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.15000000000000002,
+      "difference": 0.07499999999999998,
+      "cohens_d": 0.3922322702763679,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.3422619047619049,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.0,
+      "difference": 0.3,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.14583333333333331,
+      "difference": 0.08333333333333334,
+      "cohens_d": 0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.1,
+      "difference": 0.125,
+      "cohens_d": 0.717958158617738,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "f_keyframe",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.4255952380952382,
+      "difference": 0.3452380952380952,
+      "cohens_d": 0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.8642857142857143,
+      "value_b": 0.3,
+      "difference": 0.5642857142857143,
+      "cohens_d": 0.8722760972073118,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.9375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.7083333333333334,
+      "cohens_d": 1.0379562684835282,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.5875,
+      "value_b": 0.225,
+      "difference": 0.36250000000000004,
+      "cohens_d": 0.814883268581055,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.0625,
+      "value_b": 0.7708333333333334,
+      "difference": -0.7083333333333334,
+      "cohens_d": -1.295296840191081,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.8642857142857143,
+      "value_b": 0.041666666666666664,
+      "difference": 0.8226190476190477,
+      "cohens_d": 1.3444737546933003,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.9375,
+      "value_b": 0.22916666666666666,
+      "difference": 0.7083333333333334,
+      "cohens_d": 1.0379562684835282,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.5875,
+      "value_b": 0.15000000000000002,
+      "difference": 0.4375,
+      "cohens_d": 1.0204038266298125,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.0625,
+      "value_b": 0.3422619047619049,
+      "difference": -0.2797619047619049,
+      "cohens_d": -1.1371614883334766,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.8642857142857143,
+      "value_b": 0.0,
+      "difference": 0.8642857142857143,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.9375,
+      "value_b": 0.14583333333333331,
+      "difference": 0.7916666666666667,
+      "cohens_d": 1.18003317868462,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.5875,
+      "value_b": 0.1,
+      "difference": 0.48750000000000004,
+      "cohens_d": 1.1568575546158653,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.0625,
+      "value_b": 0.4255952380952382,
+      "difference": -0.3630952380952382,
+      "cohens_d": -1.1937286260082147,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "i_hmem",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "i_hmem",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.041666666666666664,
+      "difference": 0.2583333333333333,
+      "cohens_d": 1.206216549743492,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "i_hmem",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.22916666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "i_hmem",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.15000000000000002,
+      "difference": 0.07499999999999998,
+      "cohens_d": 0.3922322702763679,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "i_hmem",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.3422619047619049,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.7186269377192657,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 1.0,
+      "value_b": 0.5714285714285715,
+      "difference": 0.4285714285714285,
+      "cohens_d": 0.5262348115842174,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.3,
+      "value_b": 0.0,
+      "difference": 0.3,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.14583333333333331,
+      "difference": 0.08333333333333334,
+      "cohens_d": 0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.225,
+      "value_b": 0.1,
+      "difference": 0.125,
+      "cohens_d": 0.717958158617738,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "h_amem_protected",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.7708333333333334,
+      "value_b": 0.4255952380952382,
+      "difference": 0.3452380952380952,
+      "cohens_d": 0.5544910272727099,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_domain_recall",
+      "value_a": 0.5714285714285715,
+      "value_b": 0.5714285714285715,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_category_recall",
+      "value_a": 0.041666666666666664,
+      "value_b": 0.0,
+      "difference": 0.041666666666666664,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_episode_recall",
+      "value_a": 0.22916666666666666,
+      "value_b": 0.14583333333333331,
+      "difference": 0.08333333333333334,
+      "cohens_d": 0.43386091563731244,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.15000000000000002,
+      "value_b": 0.1,
+      "difference": 0.05000000000000002,
+      "cohens_d": 0.39223227027636814,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.3422619047619049,
+      "value_b": 0.4255952380952382,
+      "difference": -0.08333333333333331,
+      "cohens_d": -0.21578719782990538,
+      "effect_interpretation": "small"
+    }
+  ]
+}

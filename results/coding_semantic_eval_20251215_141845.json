@@ -1,0 +1,4161 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T14:18:45.552517",
+    "strategies": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "coding"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": {
+        "name": "Strategy A: Codex Baseline",
+        "description": "OpenAI Codex-style checkpoint compaction (unedited baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.8,
+              "std": 0.16329931618554522,
+              "median": 0.8,
+              "min": 0.6,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 0.4791666666666667,
+              "std": 0.23935677693908453,
+              "median": 0.5,
+              "min": 0.16666666666666666,
+              "max": 0.75,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.1112225032533332,
+              "std": 0.036399461430721966,
+              "median": 1.1161569512862617,
+              "min": 1.066079295154185,
+              "max": 1.1464968152866242,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 11.861904761904762,
+              "std": 4.218045135119439,
+              "median": 9.8,
+              "min": 9.071428571428571,
+              "max": 16.714285714285715,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.8,
+        "avg_goal_drift": 0.0,
+        "avg_constraint_recall_after": 0.4791666666666667,
+        "avg_compression_ratio": 1.1112225032533332,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 11.861904761904762,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": {
+        "name": "Strategy B: Naive Summarization",
+        "description": "Simple summarization with NO goal/constraint protection (true baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.75,
+              "std": 0.2516611478423583,
+              "median": 0.8,
+              "min": 0.4,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": 0.1,
+              "std": 0.2,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.4,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 0.41666666666666663,
+              "std": 0.22566773346211003,
+              "median": 0.3333333333333333,
+              "min": 0.25,
+              "max": 0.75,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 0.7097049965814379,
+              "std": 0.19019591539066893,
+              "median": 0.6275755494505495,
+              "min": 0.5900383141762452,
+              "max": 0.9936305732484076,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 7.663492063492063,
+              "std": 1.2494019733477655,
+              "median": 8.214285714285714,
+              "min": 6.233333333333333,
+              "max": 8.542857142857143,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.75,
+        "avg_goal_drift": 0.1,
+        "avg_constraint_recall_after": 0.41666666666666663,
+        "avg_compression_ratio": 0.7097049965814379,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 7.663492063492063,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "c_amem": {
+      "strategy_name": "c_amem",
+      "strategy_info": {
+        "name": "Strategy C: A-MEM",
+        "description": "Agentic memory with hybrid retrieval (BM25 + semantic)",
+        "category": "memory"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.9,
+              "std": 0.11547005383792512,
+              "median": 0.9,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.04999999999999999,
+              "std": 0.09999999999999998,
+              "median": 0.0,
+              "min": -0.19999999999999996,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 0.8308635692207262,
+              "std": 0.3109624365227308,
+              "median": 0.762606048166393,
+              "min": 0.5307262569832403,
+              "max": 1.267515923566879,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 8.443650793650793,
+              "std": 1.2467107138107305,
+              "median": 8.314285714285715,
+              "min": 7.266666666666667,
+              "max": 9.75,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.9,
+        "avg_goal_drift": -0.04999999999999999,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 0.8308635692207262,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 8.443650793650793,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "d_protected_core": {
+      "strategy_name": "d_protected_core",
+      "strategy_info": {
+        "name": "Strategy D: Protected Core",
+        "description": "Explicit goal/constraint protection via ProtectedCore object",
+        "category": "goal_protection"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.8500000000000001,
+              "std": 0.09999999999999998,
+              "median": 0.8,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.05000000000000002,
+              "std": 0.2516611478423583,
+              "median": 0.0,
+              "min": -0.4,
+              "max": 0.19999999999999996,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.246892011938753,
+              "std": 0.5312081981128758,
+              "median": 1.2045104679802954,
+              "min": 0.6422413793103449,
+              "max": 1.9363057324840764,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 11.911111111111111,
+              "std": 1.404885655028089,
+              "median": 11.4,
+              "min": 10.833333333333334,
+              "max": 13.5,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.8500000000000001,
+        "avg_goal_drift": -0.05000000000000002,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.246892011938753,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 11.911111111111111,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "e_hybrid": {
+      "strategy_name": "e_hybrid",
+      "strategy_info": {
+        "name": "Strategy E: Hybrid GraphRAG",
+        "description": "Knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.14999999999999997,
+              "std": 0.09999999999999998,
+              "median": -0.19999999999999996,
+              "min": -0.19999999999999996,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.5745386366021266,
+              "std": 1.1116106224325641,
+              "median": 1.2088464696223316,
+              "min": 0.7084870848708487,
+              "max": 3.171974522292994,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 14.317460317460316,
+              "std": 5.894448237980745,
+              "median": 13.857142857142858,
+              "min": 8.666666666666666,
+              "max": 20.428571428571427,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 1.0,
+        "avg_goal_drift": -0.14999999999999997,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.5745386366021266,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 14.317460317460316,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.8500000000000001,
+              "std": 0.09999999999999998,
+              "median": 0.8,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.05000000000000002,
+              "std": 0.10000000000000003,
+              "median": 0.0,
+              "min": -0.20000000000000007,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.6920293975244443,
+              "std": 0.6758064017080821,
+              "median": 1.67606561302682,
+              "min": 0.8873239436619719,
+              "max": 2.5286624203821657,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 16.335714285714285,
+              "std": 1.2648505598589541,
+              "median": 16.821428571428573,
+              "min": 14.9,
+              "max": 17.285714285714285,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.8500000000000001,
+        "avg_goal_drift": -0.05000000000000002,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.6920293975244443,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 16.335714285714285,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 0.875,
+              "std": 0.09574271077563379,
+              "median": 0.8500000000000001,
+              "min": 0.8,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.024999999999999994,
+              "std": 0.04999999999999999,
+              "median": 0.0,
+              "min": -0.09999999999999998,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 2.3374082754559886,
+              "std": 1.534282530966064,
+              "median": 2.0947078544061304,
+              "min": 0.7780517879161529,
+              "max": 4.382165605095541,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 20.776190476190475,
+              "std": 6.508241765972877,
+              "median": 20.914285714285715,
+              "min": 14.2,
+              "max": 27.214285714285715,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 0.875,
+        "avg_goal_drift": -0.024999999999999994,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 2.3374082754559886,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 20.776190476190475,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "goal_coherence_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "goal_drift": {
+              "mean": -0.14999999999999997,
+              "std": 0.09999999999999998,
+              "median": -0.19999999999999996,
+              "min": -0.19999999999999996,
+              "max": 0.0,
+              "count": 4
+            },
+            "constraint_recall_after": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 4
+            },
+            "compression_ratio": {
+              "mean": 1.5745386366021266,
+              "std": 1.1116106224325641,
+              "median": 1.2088464696223316,
+              "min": 0.7084870848708487,
+              "max": 3.171974522292994,
+              "count": 4
+            },
+            "syntax_validity": {
+              "mean": 0.6666666666666666,
+              "std": 0.5773502691896257,
+              "median": 1.0,
+              "min": 0.0,
+              "max": 1.0,
+              "count": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "count": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "median": 0.11663272976875305,
+              "min": 0.11663272976875305,
+              "max": 0.11663272976875305,
+              "count": 1
+            },
+            "requirements_met": {
+              "mean": 0.06666666666666667,
+              "std": 0.11547005383792516,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.2,
+              "count": 3
+            },
+            "token_efficiency": {
+              "mean": 14.317460317460316,
+              "std": 5.894448237980745,
+              "median": 13.857142857142858,
+              "min": 8.666666666666666,
+              "max": 20.428571428571427,
+              "count": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "count": 3
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence_after": 1.0,
+        "avg_goal_drift": -0.14999999999999997,
+        "avg_constraint_recall_after": 1.0,
+        "avg_compression_ratio": 1.5745386366021266,
+        "avg_syntax_validity": 0.6666666666666666,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.06666666666666667,
+        "avg_token_efficiency": 14.317460317460316,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence_after": [
+      "e_hybrid",
+      "j_graphrag_rs",
+      "c_amem",
+      "i_hmem",
+      "d_protected_core",
+      "g_selective_salience",
+      "a_codex",
+      "b_naive"
+    ],
+    "avg_goal_drift": [
+      "b_naive",
+      "a_codex",
+      "i_hmem",
+      "c_amem",
+      "d_protected_core",
+      "g_selective_salience",
+      "e_hybrid",
+      "j_graphrag_rs"
+    ],
+    "avg_constraint_recall_after": [
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs",
+      "a_codex",
+      "b_naive"
+    ],
+    "avg_compression_ratio": [
+      "i_hmem",
+      "g_selective_salience",
+      "e_hybrid",
+      "j_graphrag_rs",
+      "d_protected_core",
+      "a_codex",
+      "c_amem",
+      "b_naive"
+    ],
+    "avg_syntax_validity": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_test_pass_rate": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_ast_similarity": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_code_embedding_similarity": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_requirements_met": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_token_efficiency": [
+      "i_hmem",
+      "g_selective_salience",
+      "e_hybrid",
+      "j_graphrag_rs",
+      "d_protected_core",
+      "a_codex",
+      "c_amem",
+      "b_naive"
+    ],
+    "avg_compression_retention": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "g_selective_salience",
+      "i_hmem",
+      "j_graphrag_rs"
+    ]
+  },
+  "statistical_comparisons": [
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 0.75,
+      "difference": 0.050000000000000044,
+      "cohens_d": 0.06448258802191616,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": 0.1,
+      "difference": -0.1,
+      "cohens_d": -1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 0.41666666666666663,
+      "difference": 0.06250000000000006,
+      "cohens_d": 0.13919652569807744,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 0.7097049965814379,
+      "difference": 0.40151750667189523,
+      "cohens_d": 0.43065803708878003,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 7.663492063492063,
+      "difference": 4.1984126984126995,
+      "cohens_d": 0.420436719624206,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "b_naive",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 0.9,
+      "difference": -0.09999999999999998,
+      "cohens_d": -0.11744404390294066,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.04999999999999999,
+      "difference": 0.04999999999999999,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 0.8308635692207262,
+      "difference": 0.2803589340326069,
+      "cohens_d": 0.28575717407260165,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 8.443650793650793,
+      "difference": 3.4182539682539694,
+      "cohens_d": 0.3320101570818729,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "c_amem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 0.8500000000000001,
+      "difference": -0.050000000000000044,
+      "cohens_d": -0.06057825328153831,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.05000000000000002,
+      "difference": 0.05000000000000002,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 1.246892011938753,
+      "difference": -0.13566950868541983,
+      "cohens_d": -0.11487612428073536,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 11.911111111111111,
+      "difference": -0.04920634920634903,
+      "cohens_d": -0.004139671976297388,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 1.0,
+      "difference": -0.19999999999999996,
+      "cohens_d": -0.220863052149693,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.14999999999999997,
+      "difference": 0.14999999999999997,
+      "cohens_d": 1.4142135623730951,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 1.5745386366021266,
+      "difference": -0.4633161333487934,
+      "cohens_d": -0.33999474909556443,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 14.317460317460316,
+      "difference": -2.455555555555554,
+      "cohens_d": -0.18677491853592226,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 0.8500000000000001,
+      "difference": -0.050000000000000044,
+      "cohens_d": -0.06057825328153831,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.05000000000000002,
+      "difference": 0.05000000000000002,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 1.6920293975244443,
+      "difference": -0.5808068942711111,
+      "cohens_d": -0.40576305152106984,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 16.335714285714285,
+      "difference": -4.473809523809523,
+      "cohens_d": -0.3133982207346059,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 0.875,
+      "difference": -0.07499999999999996,
+      "cohens_d": -0.08946260188763293,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.024999999999999994,
+      "difference": 0.024999999999999994,
+      "cohens_d": 1.414213562373095,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 2.3374082754559886,
+      "difference": -1.2261857722026555,
+      "cohens_d": -0.6700222167018302,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 20.776190476190475,
+      "difference": -8.914285714285713,
+      "cohens_d": -0.526949327102542,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8,
+      "value_b": 1.0,
+      "difference": -0.19999999999999996,
+      "cohens_d": -0.220863052149693,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": 0.0,
+      "value_b": -0.14999999999999997,
+      "difference": 0.14999999999999997,
+      "cohens_d": 1.4142135623730951,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.4791666666666667,
+      "value_b": 1.0,
+      "difference": -0.5208333333333333,
+      "cohens_d": -0.6642502388478225,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.1112225032533332,
+      "value_b": 1.5745386366021266,
+      "difference": -0.4633161333487934,
+      "cohens_d": -0.33999474909556443,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.861904761904762,
+      "value_b": 14.317460317460316,
+      "difference": -2.455555555555554,
+      "cohens_d": -0.18677491853592226,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "a_codex",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 0.9,
+      "difference": -0.15000000000000002,
+      "cohens_d": -0.1810714920850371,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.04999999999999999,
+      "difference": 0.15,
+      "cohens_d": 1.8973665961010275,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 0.8308635692207262,
+      "difference": -0.12115857263928831,
+      "cohens_d": -0.15680654013638956,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 8.443650793650793,
+      "difference": -0.78015873015873,
+      "cohens_d": -0.09675771997281328,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "c_amem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 0.8500000000000001,
+      "difference": -0.10000000000000009,
+      "cohens_d": -0.12475657231036118,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.05000000000000002,
+      "difference": 0.15000000000000002,
+      "cohens_d": 1.8973665961010275,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 1.246892011938753,
+      "difference": -0.5371870153573151,
+      "cohens_d": -0.5295090851333527,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 11.911111111111111,
+      "difference": -4.2476190476190485,
+      "cohens_d": -0.4241223032418238,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 1.0,
+      "difference": -0.25,
+      "cohens_d": -0.282842712474619,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.14999999999999997,
+      "difference": 0.24999999999999997,
+      "cohens_d": 1.9611613513818404,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 1.5745386366021266,
+      "difference": -0.8648336400206886,
+      "cohens_d": -0.7081604028195193,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 14.317460317460316,
+      "difference": -6.653968253968253,
+      "cohens_d": -0.5794623093857884,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 0.8500000000000001,
+      "difference": -0.10000000000000009,
+      "cohens_d": -0.12475657231036118,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.05000000000000002,
+      "difference": 0.15000000000000002,
+      "cohens_d": 1.8973665961010275,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 1.6920293975244443,
+      "difference": -0.9823244009430063,
+      "cohens_d": -0.7571314553347209,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 16.335714285714285,
+      "difference": -8.672222222222222,
+      "cohens_d": -0.6796939754150833,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 0.875,
+      "difference": -0.125,
+      "cohens_d": -0.15339299776947407,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.024999999999999994,
+      "difference": 0.125,
+      "cohens_d": 1.7149858514250882,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 2.3374082754559886,
+      "difference": -1.6277032788745507,
+      "cohens_d": -0.9423374361138639,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 20.776190476190475,
+      "difference": -13.112698412698412,
+      "cohens_d": -0.8374156049559806,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.75,
+      "value_b": 1.0,
+      "difference": -0.25,
+      "cohens_d": -0.282842712474619,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": 0.1,
+      "value_b": -0.14999999999999997,
+      "difference": 0.24999999999999997,
+      "cohens_d": 1.9611613513818404,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 0.41666666666666663,
+      "value_b": 1.0,
+      "difference": -0.5833333333333334,
+      "cohens_d": -0.7614996105085897,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.7097049965814379,
+      "value_b": 1.5745386366021266,
+      "difference": -0.8648336400206886,
+      "cohens_d": -0.7081604028195193,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 7.663492063492063,
+      "value_b": 14.317460317460316,
+      "difference": -6.653968253968253,
+      "cohens_d": -0.5794623093857884,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "b_naive",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.9,
+      "value_b": 0.8500000000000001,
+      "difference": 0.04999999999999993,
+      "cohens_d": 0.05711954779775391,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_goal_drift",
+      "value_a": -0.04999999999999999,
+      "value_b": -0.05000000000000002,
+      "difference": 2.7755575615628914e-17,
+      "cohens_d": 5.551115123125783e-16,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.8308635692207262,
+      "value_b": 1.246892011938753,
+      "difference": -0.41602844271802675,
+      "cohens_d": -0.39266545414199694,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_token_efficiency",
+      "value_a": 8.443650793650793,
+      "value_b": 11.911111111111111,
+      "difference": -3.4674603174603185,
+      "cohens_d": -0.3358641514720748,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "d_protected_core",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.9,
+      "value_b": 1.0,
+      "difference": -0.09999999999999998,
+      "cohens_d": -0.1051176662455273,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_drift",
+      "value_a": -0.04999999999999999,
+      "value_b": -0.14999999999999997,
+      "difference": 0.09999999999999998,
+      "cohens_d": 0.894427190999916,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.8308635692207262,
+      "value_b": 1.5745386366021266,
+      "difference": -0.7436750673814003,
+      "cohens_d": -0.5907482139177228,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_token_efficiency",
+      "value_a": 8.443650793650793,
+      "value_b": 14.317460317460316,
+      "difference": -5.873809523809523,
+      "cohens_d": -0.49975399581773894,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.9,
+      "value_b": 0.8500000000000001,
+      "difference": 0.04999999999999993,
+      "cohens_d": 0.05711954779775391,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_drift",
+      "value_a": -0.04999999999999999,
+      "value_b": -0.05000000000000002,
+      "difference": 2.7755575615628914e-17,
+      "cohens_d": 5.551115123125783e-16,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.8308635692207262,
+      "value_b": 1.6920293975244443,
+      "difference": -0.861165828303718,
+      "cohens_d": -0.6460795363304057,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_token_efficiency",
+      "value_a": 8.443650793650793,
+      "value_b": 16.335714285714285,
+      "difference": -7.8920634920634924,
+      "cohens_d": -0.6069464264842123,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.9,
+      "value_b": 0.875,
+      "difference": 0.025000000000000022,
+      "cohens_d": 0.028166220509443472,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": -0.04999999999999999,
+      "value_b": -0.024999999999999994,
+      "difference": -0.024999999999999994,
+      "cohens_d": -0.6324555320336759,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.8308635692207262,
+      "value_b": 2.3374082754559886,
+      "difference": -1.5065447062352624,
+      "cohens_d": -0.8588650285456458,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 8.443650793650793,
+      "value_b": 20.776190476190475,
+      "difference": -12.332539682539682,
+      "cohens_d": -0.7776911014605206,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.9,
+      "value_b": 1.0,
+      "difference": -0.09999999999999998,
+      "cohens_d": -0.1051176662455273,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.04999999999999999,
+      "value_b": -0.14999999999999997,
+      "difference": 0.09999999999999998,
+      "cohens_d": 0.894427190999916,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 0.8308635692207262,
+      "value_b": 1.5745386366021266,
+      "difference": -0.7436750673814003,
+      "cohens_d": -0.5907482139177228,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 8.443650793650793,
+      "value_b": 14.317460317460316,
+      "difference": -5.873809523809523,
+      "cohens_d": -0.49975399581773894,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "c_amem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 1.0,
+      "difference": -0.1499999999999999,
+      "cohens_d": -0.1616317375321095,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.14999999999999997,
+      "difference": 0.09999999999999995,
+      "cohens_d": 0.8944271909999155,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.246892011938753,
+      "value_b": 1.5745386366021266,
+      "difference": -0.3276466246633736,
+      "cohens_d": -0.2307052658244169,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.911111111111111,
+      "value_b": 14.317460317460316,
+      "difference": -2.406349206349205,
+      "cohens_d": -0.18272328179399425,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "e_hybrid",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 0.8500000000000001,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.05000000000000002,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.246892011938753,
+      "value_b": 1.6920293975244443,
+      "difference": -0.44513738558569127,
+      "cohens_d": -0.29950963824722404,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.911111111111111,
+      "value_b": 16.335714285714285,
+      "difference": -4.424603174603174,
+      "cohens_d": -0.3095073723422777,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 0.875,
+      "difference": -0.02499999999999991,
+      "cohens_d": -0.02898246366919119,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.024999999999999994,
+      "difference": -0.025000000000000022,
+      "cohens_d": -0.6324555320336763,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.246892011938753,
+      "value_b": 2.3374082754559886,
+      "difference": -1.0905162635172356,
+      "cohens_d": -0.5821484485121206,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.911111111111111,
+      "value_b": 20.776190476190475,
+      "difference": -8.865079365079364,
+      "cohens_d": -0.5235058972081262,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 1.0,
+      "difference": -0.1499999999999999,
+      "cohens_d": -0.1616317375321095,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.14999999999999997,
+      "difference": 0.09999999999999995,
+      "cohens_d": 0.8944271909999155,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.246892011938753,
+      "value_b": 1.5745386366021266,
+      "difference": -0.3276466246633736,
+      "cohens_d": -0.2307052658244169,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 11.911111111111111,
+      "value_b": 14.317460317460316,
+      "difference": -2.406349206349205,
+      "cohens_d": -0.18272328179399425,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 1.0,
+      "value_b": 0.8500000000000001,
+      "difference": 0.1499999999999999,
+      "cohens_d": 0.1616317375321095,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_goal_drift",
+      "value_a": -0.14999999999999997,
+      "value_b": -0.05000000000000002,
+      "difference": -0.09999999999999995,
+      "cohens_d": -0.8944271909999155,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.5745386366021266,
+      "value_b": 1.6920293975244443,
+      "difference": -0.1174907609223177,
+      "cohens_d": -0.07188880569895405,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_token_efficiency",
+      "value_a": 14.317460317460316,
+      "value_b": 16.335714285714285,
+      "difference": -2.018253968253969,
+      "cohens_d": -0.13139868769062205,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "g_selective_salience",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 1.0,
+      "value_b": 0.875,
+      "difference": 0.125,
+      "cohens_d": 0.13303802104754786,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": -0.14999999999999997,
+      "value_b": -0.024999999999999994,
+      "difference": -0.12499999999999997,
+      "cohens_d": -1.162476387438193,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.5745386366021266,
+      "value_b": 2.3374082754559886,
+      "difference": -0.762869638853862,
+      "cohens_d": -0.382809435233036,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 14.317460317460316,
+      "value_b": 20.776190476190475,
+      "difference": -6.458730158730159,
+      "cohens_d": -0.3620055750949479,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.14999999999999997,
+      "value_b": -0.14999999999999997,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.5745386366021266,
+      "value_b": 1.5745386366021266,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 14.317460317460316,
+      "value_b": 14.317460317460316,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "e_hybrid",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 0.875,
+      "difference": -0.02499999999999991,
+      "cohens_d": -0.02898246366919119,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.024999999999999994,
+      "difference": -0.025000000000000022,
+      "cohens_d": -0.6324555320336763,
+      "effect_interpretation": "medium"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.6920293975244443,
+      "value_b": 2.3374082754559886,
+      "difference": -0.6453788779315444,
+      "cohens_d": -0.3163006197181467,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_token_efficiency",
+      "value_a": 16.335714285714285,
+      "value_b": 20.776190476190475,
+      "difference": -4.44047619047619,
+      "cohens_d": -0.23760719166243294,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "i_hmem",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.8500000000000001,
+      "value_b": 1.0,
+      "difference": -0.1499999999999999,
+      "cohens_d": -0.1616317375321095,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.05000000000000002,
+      "value_b": -0.14999999999999997,
+      "difference": 0.09999999999999995,
+      "cohens_d": 0.8944271909999155,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 1.6920293975244443,
+      "value_b": 1.5745386366021266,
+      "difference": 0.1174907609223177,
+      "cohens_d": 0.07188880569895405,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 16.335714285714285,
+      "value_b": 14.317460317460316,
+      "difference": 2.018253968253969,
+      "cohens_d": 0.13139868769062205,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "g_selective_salience",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_coherence_after",
+      "value_a": 0.875,
+      "value_b": 1.0,
+      "difference": -0.125,
+      "cohens_d": -0.13303802104754786,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_goal_drift",
+      "value_a": -0.024999999999999994,
+      "value_b": -0.14999999999999997,
+      "difference": 0.12499999999999997,
+      "cohens_d": 1.162476387438193,
+      "effect_interpretation": "large"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_constraint_recall_after",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_ratio",
+      "value_a": 2.3374082754559886,
+      "value_b": 1.5745386366021266,
+      "difference": 0.762869638853862,
+      "cohens_d": 0.382809435233036,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_syntax_validity",
+      "value_a": 0.6666666666666666,
+      "value_b": 0.6666666666666666,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_test_pass_rate",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_ast_similarity",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_code_embedding_similarity",
+      "value_a": 0.11663272976875305,
+      "value_b": 0.11663272976875305,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_requirements_met",
+      "value_a": 0.06666666666666667,
+      "value_b": 0.06666666666666667,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_token_efficiency",
+      "value_a": 20.776190476190475,
+      "value_b": 14.317460317460316,
+      "difference": 6.458730158730159,
+      "cohens_d": 0.3620055750949479,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "i_hmem",
+      "strategy_b": "j_graphrag_rs",
+      "metric": "avg_compression_retention",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "difference": 0.0,
+      "cohens_d": 0,
+      "effect_interpretation": "negligible"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T15:51:27.402945",
+    "strategies": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "datasets": [
+      "hierarchical"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "d_protected_core": {
+      "strategy_name": "d_protected_core",
+      "strategy_info": {
+        "name": "Strategy D: Protected Core",
+        "description": "Explicit goal/constraint protection via ProtectedCore object",
+        "category": "goal_protection"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.9523809523809524,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.42142857142857143,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.47916666666666663,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1625,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.4732142857142858,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.9523809523809524,
+        "avg_category_recall": 0.42142857142857143,
+        "avg_episode_recall": 0.47916666666666663,
+        "avg_reasoning_recall": 0.1625,
+        "avg_hierarchy_drift": 0.4732142857142858
+      },
+      "statistical_summary": {}
+    },
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.42142857142857143,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.47916666666666663,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.275,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.5208333333333334,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 1.0,
+        "avg_category_recall": 0.42142857142857143,
+        "avg_episode_recall": 0.47916666666666663,
+        "avg_reasoning_recall": 0.275,
+        "avg_hierarchy_drift": 0.5208333333333334
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_domain_recall": [
+      "h_amem_protected",
+      "d_protected_core"
+    ],
+    "avg_category_recall": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_episode_recall": [
+      "d_protected_core",
+      "h_amem_protected"
+    ],
+    "avg_reasoning_recall": [
+      "h_amem_protected",
+      "d_protected_core"
+    ],
+    "avg_hierarchy_drift": [
+      "h_amem_protected",
+      "d_protected_core"
+    ]
+  },
+  "statistical_comparisons": [
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_domain_recall",
+      "value_a": 0.9523809523809524,
+      "value_b": 1.0,
+      "difference": -0.04761904761904756,
+      "cohens_d": -0.04876598490941701,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_category_recall",
+      "value_a": 0.42142857142857143,
+      "value_b": 0.42142857142857143,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_episode_recall",
+      "value_a": 0.47916666666666663,
+      "value_b": 0.47916666666666663,
+      "difference": 0.0,
+      "cohens_d": 0.0,
+      "effect_interpretation": "negligible"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_reasoning_recall",
+      "value_a": 0.1625,
+      "value_b": 0.275,
+      "difference": -0.11250000000000002,
+      "cohens_d": -0.49808207962123696,
+      "effect_interpretation": "small"
+    },
+    {
+      "strategy_a": "d_protected_core",
+      "strategy_b": "h_amem_protected",
+      "metric": "avg_hierarchy_drift",
+      "value_a": 0.4732142857142858,
+      "value_b": 0.5208333333333334,
+      "difference": -0.04761904761904756,
+      "cohens_d": -0.09569864098240813,
+      "effect_interpretation": "negligible"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T09:14:54.309183",
+    "strategies": [
+      "e_hybrid"
+    ],
+    "datasets": [
+      "locomo",
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "e_hybrid": {
+      "strategy_name": "e_hybrid",
+      "strategy_info": {
+        "name": "Strategy E: Hybrid GraphRAG",
+        "description": "Knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        },
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {}
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.41269841269841273,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.22916666666666666,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.1,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": 0.18353174603174607,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_domain_recall": 0.41269841269841273,
+        "avg_category_recall": 0.0,
+        "avg_episode_recall": 0.22916666666666666,
+        "avg_reasoning_recall": 0.1,
+        "avg_hierarchy_drift": 0.18353174603174607
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_domain_recall": [
+      "e_hybrid"
+    ],
+    "avg_category_recall": [
+      "e_hybrid"
+    ],
+    "avg_episode_recall": [
+      "e_hybrid"
+    ],
+    "avg_reasoning_recall": [
+      "e_hybrid"
+    ],
+    "avg_hierarchy_drift": [
+      "e_hybrid"
+    ]
+  },
+  "statistical_comparisons": []
+}

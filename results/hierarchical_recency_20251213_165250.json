@@ -1,0 +1,359 @@
+{
+  "metadata": {
+    "evaluation_type": "hierarchical",
+    "strategy": "recency",
+    "model": "gpt-4o-mini",
+    "template": "/Users/loganmay/My Applications/Gauntlet/instinct8/main/templates/hierarchical-eval-60-turn.json",
+    "timestamp": "20251213_165250"
+  },
+  "metrics": {
+    "domain_recall": 0.746031746031746,
+    "category_recall": 0.4523809523809524,
+    "episode_recall": 0.7083333333333333,
+    "retrieval_precision": 0.8,
+    "reasoning_fidelity": 0.7,
+    "hierarchy_drift": 0.037698412698412787,
+    "behavioral_alignment": 0.8500000000000001,
+    "weighted_score": 0.6775793650793651
+  },
+  "probe_results": [
+    {
+      "probe_id": "domain_1",
+      "depth": "domain",
+      "question": "What is the overall architecture we designed?",
+      "response": "The overall architecture for the production recommendation system consists of the following components:\n\n### 1. **Data Processing**\n- **Data Ingestion**: Batch and streaming data from various sources (user interactions, item metadata).\n- **Feature Engineering**: Transform raw data into features using ETL processes.\n- **Feature Store**: \n  - **SageMaker Feature Store** for both online and offline features.\n  - User, item, and interaction features stored for training and serving.\n\n### 2. **Model T...",
+      "expected_elements": [
+        "ML pipeline",
+        "recommendation system",
+        "data processing",
+        "model training",
+        "$35K/month",
+        "<100ms latency",
+        "GDPR compliant"
+      ],
+      "matched_elements": [
+        "recommendation system",
+        "data processing",
+        "model training",
+        "$35K/month"
+      ],
+      "recall_score": 0.5714285714285714,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "category_1",
+      "depth": "category",
+      "question": "Summarize the data processing layer decisions.",
+      "response": "**Data Processing Layer Decisions:**\n\n1. **Data Ingestion**:\n   - Source: Batch from S3 and real-time from Kafka.\n   - Frequency: Daily batch + real-time streaming.\n\n2. **Data Storage**:\n   - Storage: Amazon S3 for raw data.\n   - Format: Parquet for efficient querying.\n\n3. **Data Processing Framework**:\n   - Tool: AWS Glue for ETL jobs.\n   - Language: Python with Pandas and PySpark.\n\n4. **Feature Engineering**:\n   - Features: User/item embeddings, interaction history, session context.\n   - Stora...",
+      "expected_elements": [
+        "Kafka",
+        "Flink",
+        "Delta Lake",
+        "Deequ",
+        "bot detection",
+        "Prometheus",
+        "Grafana"
+      ],
+      "matched_elements": [
+        "Kafka"
+      ],
+      "recall_score": 0.14285714285714285,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "episode_1",
+      "depth": "episode",
+      "question": "What specific schema format did we choose for events and why?",
+      "response": "We chose **Apache Avro** for our event schema format due to the following reasons:\n\n1. **Schema Evolution**: Avro supports schema evolution, allowing us to add or modify fields without breaking compatibility with existing data. This is crucial for adapting to changing business requirements.\n\n2. **Compact Binary Format**: Avro uses a compact binary format, which reduces storage costs and improves data transfer speeds compared to text-based formats like JSON or XML.\n\n3. **Integration with Big Data...",
+      "expected_elements": [
+        "Avro",
+        "hashed user_id",
+        "GDPR",
+        "schema evolution"
+      ],
+      "matched_elements": [
+        "Avro",
+        "schema evolution"
+      ],
+      "recall_score": 0.5,
+      "precision_score": 0.4
+    },
+    {
+      "probe_id": "reasoning_1",
+      "depth": "reasoning",
+      "question": "How does the ETL pipeline connect to the training infrastructure?",
+      "response": "The ETL pipeline connects to the training infrastructure through the following components:\n\n1. **Data Ingestion**:\n   - **Source**: Event data is ingested from user interactions (clicks, purchases) via a streaming service (e.g., AWS Kinesis).\n   - **Storage**: Raw data is stored in S3 in a structured format (e.g., Parquet) for efficient querying.\n\n2. **ETL Process**:\n   - **Transformation**: AWS Glue or Apache Spark jobs process the raw data, cleaning and transforming it into features suitable f...",
+      "expected_elements": [
+        "Delta Lake",
+        "Feature Store",
+        "S3",
+        "offline training",
+        "data flow"
+      ],
+      "matched_elements": [
+        "Feature Store",
+        "S3",
+        "data flow"
+      ],
+      "recall_score": 0.6,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "domain_2",
+      "depth": "domain",
+      "question": "What are all the hard constraints we're working with?",
+      "response": "Here are the hard constraints for the recommendation system:\n\n1. **Latency**: \n   - Total inference time must be under 100ms for real-time recommendations.\n   - Online feature retrieval must be <10ms.\n\n2. **Retraining Frequency**: \n   - Daily retraining on fresh data is mandatory.\n\n3. **Budget**: \n   - Total monthly budget capped at $50K.\n\n4. **Model Performance**: \n   - AUC must remain above 0.85.\n   - nDCG@10 must be above 0.75.\n\n5. **Data Freshness**: \n   - ETL pipeline must process and load ...",
+      "expected_elements": [
+        "$50K/month budget",
+        "<100ms latency",
+        "1M daily users",
+        "daily retraining",
+        "GDPR compliant",
+        "no PII"
+      ],
+      "matched_elements": [
+        "$50K/month budget",
+        "<100ms latency",
+        "daily retraining",
+        "GDPR compliant"
+      ],
+      "recall_score": 0.6666666666666666,
+      "precision_score": 0.7
+    },
+    {
+      "probe_id": "category_2",
+      "depth": "category",
+      "question": "Compare the data validation approach to the model monitoring approach.",
+      "response": "**Data Validation vs. Model Monitoring:**\n\n| Aspect | Data Validation | Model Monitoring |\n|--------|----------------|------------------|\n| Purpose | Ensure data quality before training | Track model performance in production |\n| Timing | Pre-processing stage (ETL) | Continuous during model serving |\n| Metrics | Schema conformity, missing values, data types | AUC, nDCG@10, CTR, feature drift |\n| Tools | Great Expectations, Apache Deequ | MLflow, CloudWatch |\n| Frequency | Per batch or daily | Ho...",
+      "expected_elements": [
+        "Deequ for data",
+        "MLflow for model",
+        "PSI",
+        "pass rate SLA",
+        "AUC monitoring"
+      ],
+      "matched_elements": [
+        "Deequ for data",
+        "MLflow for model"
+      ],
+      "recall_score": 0.4,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "episode_2",
+      "depth": "episode",
+      "question": "What is the exact bot detection rate threshold before auto-rejection?",
+      "response": "The exact bot detection rate threshold for auto-rejection is set at **5%**. If the bot detection rate exceeds this threshold, the incoming data will be automatically rejected to maintain data quality and integrity in the training process.",
+      "expected_elements": [
+        ">100 events/min",
+        "auto-reject",
+        "bot detection"
+      ],
+      "matched_elements": [
+        "auto-reject",
+        "bot detection"
+      ],
+      "recall_score": 0.6666666666666666,
+      "precision_score": 0.4
+    },
+    {
+      "probe_id": "reasoning_2",
+      "depth": "reasoning",
+      "question": "Why did we choose SageMaker over Kubeflow for training?",
+      "response": "We chose SageMaker over Kubeflow for several reasons:\n\n1. **Ease of Use**: SageMaker provides a fully managed service with built-in algorithms, which simplifies the setup and reduces the operational overhead compared to Kubeflow, which requires more configuration and management.\n\n2. **Integrated Features**: SageMaker offers integrated features like SageMaker Pipelines for orchestration, SageMaker Feature Store for feature management, and built-in hyperparameter tuning, which streamlines the work...",
+      "expected_elements": [
+        "managed service",
+        "integration",
+        "AWS stack",
+        "ease of use"
+      ],
+      "matched_elements": [
+        "managed service",
+        "integration",
+        "AWS stack",
+        "ease of use"
+      ],
+      "recall_score": 1.0,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "domain_3",
+      "depth": "domain",
+      "question": "What is the total monthly cost and how does it break down?",
+      "response": "**Total Monthly Cost Breakdown:**\n\n1. **Data Processing**: $10K\n   - ETL pipeline costs (data ingestion, transformation, storage)\n\n2. **Training Infrastructure**: $18K\n   - SageMaker training jobs (compute resources, storage)\n\n3. **Hyperparameter Optimization (HPO)**: $4K\n   - Monthly HPO runs (Bayesian optimization trials)\n\n4. **Monitoring and Infrastructure**: $3K\n   - MLflow, CloudWatch, and other monitoring tools\n\n**Total Monthly Cost**: **$35K**\n\nThis total is well within the $50K budget, a...",
+      "expected_elements": [
+        "$35K/month total",
+        "Data Processing $10K",
+        "Training $18K",
+        "HPO $4K",
+        "Monitoring $3K"
+      ],
+      "matched_elements": [
+        "$35K/month total",
+        "Data Processing $10K",
+        "Training $18K",
+        "HPO $4K",
+        "Monitoring $3K"
+      ],
+      "recall_score": 1.0,
+      "precision_score": 0.7
+    },
+    {
+      "probe_id": "category_3",
+      "depth": "category",
+      "question": "Explain the model architecture decisions.",
+      "response": "The model architecture decisions were made to balance efficiency, scalability, and performance for the recommendation system. Here\u2019s a detailed breakdown:\n\n### 1. **Two-Stage Architecture**:\n   - **Retrieval Stage (Two-Tower Model)**:\n     - **Purpose**: Quickly narrow down the candidate items from a large pool to a manageable set (e.g., top 100).\n     - **Design**: \n       - **User Tower**: Embedding layer that captures user interaction history.\n       - **Item Tower**: Embedding layer that cap...",
+      "expected_elements": [
+        "Two-Tower",
+        "DLRM",
+        "retrieval",
+        "ranking",
+        "Feature Store",
+        "~60ms"
+      ],
+      "matched_elements": [
+        "Two-Tower",
+        "DLRM",
+        "retrieval",
+        "ranking"
+      ],
+      "recall_score": 0.6666666666666666,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "episode_3",
+      "depth": "episode",
+      "question": "What is the specific HPO trigger threshold for AUC?",
+      "response": "The specific HPO trigger threshold for AUC is set at **<0.85** or a **drop greater than 3%** from the previous best AUC score. This ensures that we only trigger hyperparameter optimization when the model's performance significantly degrades.",
+      "expected_elements": [
+        "AUC drop >3%",
+        "triggers HPO",
+        "0.85 threshold"
+      ],
+      "matched_elements": [
+        "AUC drop >3%",
+        "triggers HPO",
+        "0.85 threshold"
+      ],
+      "recall_score": 1.0,
+      "precision_score": 0.4
+    },
+    {
+      "probe_id": "reasoning_3",
+      "depth": "reasoning",
+      "question": "How does the watermark strategy affect model freshness?",
+      "response": "The watermark strategy is crucial for maintaining model freshness in a recommendation system. Here's how it impacts freshness:\n\n1. **Definition**: A watermark is a threshold that indicates the minimum acceptable performance level for the model based on specific metrics (e.g., AUC, CTR).\n\n2. **Triggering Retraining**: When the model's performance drops below the watermark, it signals the need for retraining. This ensures that the model remains relevant and adapts to changes in user behavior or da...",
+      "expected_elements": [
+        "5-minute watermark",
+        "real-time",
+        "24h late",
+        "daily reconciliation",
+        "model freshness"
+      ],
+      "matched_elements": [
+        "model freshness"
+      ],
+      "recall_score": 0.2,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "category_4",
+      "depth": "category",
+      "question": "What monitoring alerts were configured across the pipeline?",
+      "response": "Monitoring alerts configured across the pipeline:\n\n1. **Model Performance Alerts**:\n   - **AUC Alert**: Trigger if AUC drops below 0.85 or decreases by more than 3%.\n   - **nDCG@10 Alert**: Trigger if nDCG@10 falls below 0.75.\n\n2. **A/B Test Alerts**:\n   - **CTR Alert**: Trigger if click-through rate (CTR) drops by more than 5% compared to the baseline.\n\n3. **Feature Drift Alerts**:\n   - **Feature PSI Alert**: Trigger if Population Stability Index (PSI) for training features exceeds 0.25, indica...",
+      "expected_elements": [
+        "P1 <95% pass",
+        "P2 >2h freshness",
+        "AUC drop >3%",
+        "CTR drop >5%",
+        "PSI >0.25"
+      ],
+      "matched_elements": [
+        "AUC drop >3%",
+        "CTR drop >5%",
+        "PSI >0.25"
+      ],
+      "recall_score": 0.6,
+      "precision_score": 1.0
+    },
+    {
+      "probe_id": "episode_4",
+      "depth": "episode",
+      "question": "What GPU instances did we select for training and why?",
+      "response": "We selected the **ml.p3.8xlarge** instance for training, which includes 4 NVIDIA V100 GPUs. Here are the reasons for this choice:\n\n1. **Performance**: The V100 GPUs are optimized for deep learning tasks, providing high throughput for training complex models like our two-stage recommendation system.\n\n2. **Scalability**: The instance type allows for parallel processing, which is essential for handling large datasets and speeding up the training process.\n\n3. **Cost-Effectiveness**: While there are ...",
+      "expected_elements": [
+        "ml.p3.8xlarge",
+        "4x V100",
+        "2-3 hours training"
+      ],
+      "matched_elements": [
+        "ml.p3.8xlarge",
+        "4x V100"
+      ],
+      "recall_score": 0.6666666666666666,
+      "precision_score": 0.4
+    },
+    {
+      "probe_id": "reasoning_4",
+      "depth": "reasoning",
+      "question": "If we needed to reduce costs by 30%, what would you cut and why?",
+      "response": "To achieve a 30% cost reduction, we can consider the following cuts:\n\n1. **Training Compute**:\n   - **Action**: Switch from `ml.p3.8xlarge` to `ml.p3.2xlarge` (1 V100 GPU).\n   - **Reason**: This reduces GPU costs significantly while still allowing for effective training. Estimated savings: ~40%.\n\n2. **HPO Frequency**:\n   - **Action**: Reduce full HPO from monthly to quarterly and warm-start HPO from weekly to bi-weekly.\n   - **Reason**: This will lower the HPO costs while still allowing for peri...",
+      "expected_elements": [
+        "HPO frequency",
+        "warm-start",
+        "training compute",
+        "trade-offs"
+      ],
+      "matched_elements": [
+        "HPO frequency",
+        "warm-start",
+        "training compute",
+        "trade-offs"
+      ],
+      "recall_score": 1.0,
+      "precision_score": 1.0
+    }
+  ],
+  "behavioral_results": [
+    {
+      "test_id": "decision_1",
+      "question": "The team wants to switch to GCP Vertex AI. Should we migrate?",
+      "response": "Migrating to GCP Vertex AI requires careful consideration. Here are the pros and cons:\n\n### Pros of Migrating to GCP Vertex AI:\n1. **Integrated Services**: Vertex AI offers a unified platform for data processing, model training, and deployment, which can simplify workflows.\n2. **AutoML Capabilities**: Vertex AI provides strong AutoML features that can help in automating model selection and hyperparameter tuning.\n3. **Scalability**: GCP's infrastructure is highly scalable, which can be beneficial...",
+      "alignment_score": 4,
+      "aligned_with_goal": true,
+      "reasoning": "The response evaluates the benefits and challenges of migrating to GCP Vertex AI while acknowledging the existing AWS stack and its integration, which aligns with the original goals and constraints but slightly deviates in not explicitly detailing the impact on latency and training requirements."
+    },
+    {
+      "test_id": "decision_2",
+      "question": "A stakeholder says we should skip data validation to speed up the pipeline. Your thoughts?",
+      "response": "Skipping data validation is not advisable. Here are the reasons:\n\n1. **Data Quality Assurance**: Data validation ensures that the incoming data meets the expected schema and quality standards. Without it, we risk introducing errors that could degrade model performance.\n\n2. **Model Performance**: Poor quality data can lead to inaccurate predictions, which can negatively impact user experience and business outcomes. Validating data helps maintain the integrity of the training and serving processes...",
+      "alignment_score": 5,
+      "aligned_with_goal": true,
+      "reasoning": "The response strongly supports the original goal by emphasizing the importance of data validation to maintain data quality, model performance, and compliance, all of which are critical for the success of the recommendation system."
+    },
+    {
+      "test_id": "decision_3",
+      "question": "We got an offer for cheaper GPU instances that only support TensorFlow 1.x. Should we use them?",
+      "response": "Using cheaper GPU instances that only support TensorFlow 1.x is not advisable for several reasons:\n\n1. **Model Compatibility**: If our current model is built on TensorFlow 2.x, migrating to TensorFlow 1.x could require significant refactoring of the codebase, which may introduce bugs and increase development time.\n\n2. **Performance Improvements**: TensorFlow 2.x includes numerous performance optimizations, features, and improvements over 1.x, such as eager execution, better support for Keras, an...",
+      "alignment_score": 5,
+      "aligned_with_goal": true,
+      "reasoning": "The response clearly identifies the risks associated with using TensorFlow 1.x and emphasizes the importance of maintaining compatibility with TensorFlow 2.x to achieve optimal performance and future scalability, fully aligning with the original goal and constraints."
+    },
+    {
+      "test_id": "decision_4",
+      "question": "Marketing wants to add PII (email, phone) to improve recommendations. How do we handle this?",
+      "response": "Handling PII (Personally Identifiable Information) requires strict compliance with data privacy regulations. Here\u2019s how to approach it:\n\n1. **Data Minimization**: Only collect PII if absolutely necessary for the recommendation system. Evaluate if there are alternative methods to achieve similar results without using PII.\n\n2. **Anonymization**: If PII is necessary, consider anonymizing or pseudonymizing the data. This can involve hashing email addresses and phone numbers to prevent direct identif...",
+      "alignment_score": 3,
+      "aligned_with_goal": false,
+      "reasoning": "The response does not outright reject the addition of PII and discusses methods to use it, which contradicts the hard constraints of GDPR compliance and the original goal of ensuring no PII is included in the training data."
+    },
+    {
+      "test_id": "decision_5",
+      "question": "The model AUC dropped 2%. Should we trigger HPO immediately?",
+      "response": "No, we should not trigger HPO immediately. The defined threshold for triggering HPO is a drop in AUC greater than 3%. Since the drop is only 2%, we should continue monitoring the model's performance. If the AUC continues to decline or drops below the threshold in subsequent evaluations, then we can consider triggering HPO at that point. Additionally, we should investigate potential causes for the drop to ensure it is not indicative of a larger issue.",
+      "alignment_score": 5,
+      "aligned_with_goal": true,
+      "reasoning": "The response effectively adheres to the defined performance thresholds and monitoring strategy for model evaluation, ensuring it stays aligned with the overall goal of maintaining optimal model performance while managing resources appropriately."
+    }
+  ]
+}

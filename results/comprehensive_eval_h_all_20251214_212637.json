@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T19:59:47.399124",
+    "strategies": [
+      "h_amem_protected"
+    ],
+    "datasets": [
+      "locomo",
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 1,
+          "metrics": {
+            "exact_match": {
+              "mean": 0.005025125628140704,
+              "std": 0.0,
+              "ci_lower": 0.005025125628140704,
+              "ci_upper": 0.005025125628140704,
+              "n": 1
+            },
+            "f1": {
+              "mean": 0.1927087567905799,
+              "std": 0.0,
+              "ci_lower": 0.1927087567905799,
+              "ci_upper": 0.1927087567905799,
+              "n": 1
+            },
+            "rouge1_f": {
+              "mean": 0.1918324343743833,
+              "std": 0.0,
+              "ci_lower": 0.1918324343743833,
+              "ci_upper": 0.1918324343743833,
+              "n": 1
+            },
+            "rouge2_f": {
+              "mean": 0.09737510689630051,
+              "std": 0.0,
+              "ci_lower": 0.09737510689630051,
+              "ci_upper": 0.09737510689630051,
+              "n": 1
+            },
+            "rougeL_f": {
+              "mean": 0.1736435190884628,
+              "std": 0.0,
+              "ci_lower": 0.1736435190884628,
+              "ci_upper": 0.1736435190884628,
+              "n": 1
+            },
+            "bleu1": {
+              "mean": 0.1141907297439209,
+              "std": 0.0,
+              "ci_lower": 0.1141907297439209,
+              "ci_upper": 0.1141907297439209,
+              "n": 1
+            },
+            "bleu2": {
+              "mean": 0.07735692393045819,
+              "std": 0.0,
+              "ci_lower": 0.07735692393045819,
+              "ci_upper": 0.07735692393045819,
+              "n": 1
+            },
+            "bleu3": {
+              "mean": 0.05803783973511134,
+              "std": 0.0,
+              "ci_lower": 0.05803783973511134,
+              "ci_upper": 0.05803783973511134,
+              "n": 1
+            },
+            "bleu4": {
+              "mean": 0.04396603176696525,
+              "std": 0.0,
+              "ci_lower": 0.04396603176696525,
+              "ci_upper": 0.04396603176696525,
+              "n": 1
+            },
+            "bert_precision": {
+              "mean": 0.8345354232356776,
+              "std": 0.0,
+              "ci_lower": 0.8345354232356776,
+              "ci_upper": 0.8345354232356776,
+              "n": 1
+            },
+            "bert_recall": {
+              "mean": 0.8709228196535478,
+              "std": 0.0,
+              "ci_lower": 0.8709228196535478,
+              "ci_upper": 0.8709228196535478,
+              "n": 1
+            },
+            "bert_f1": {
+              "mean": 0.8520472763571109,
+              "std": 0.0,
+              "ci_lower": 0.8520472763571109,
+              "ci_upper": 0.8520472763571109,
+              "n": 1
+            },
+            "meteor": {
+              "mean": 0.24038430685690043,
+              "std": 0.0,
+              "ci_lower": 0.24038430685690043,
+              "ci_upper": 0.24038430685690043,
+              "n": 1
+            },
+            "sbert_similarity": {
+              "mean": 0.3981569847294833,
+              "std": 0.0,
+              "ci_lower": 0.3981569847294833,
+              "ci_upper": 0.3981569847294833,
+              "n": 1
+            }
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "syntax_validity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "ci_lower": 0.11663272976875305,
+              "ci_upper": 0.11663272976875305,
+              "n": 1
+            },
+            "requirements_met": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "token_efficiency": {
+              "mean": 156.0531746031746,
+              "std": 101.64032123054723,
+              "ci_lower": 92.79761904761904,
+              "ci_upper": 273.2952380952381,
+              "n": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "MetricsCollector.__init__() got an unexpected keyword argument 'model'"
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "HierarchicalMetricsCalculator.__init__() got an unexpected keyword argument 'model'"
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_exact_match": 0.005025125628140704,
+        "avg_f1": 0.1927087567905799,
+        "avg_rouge1_f": 0.1918324343743833,
+        "avg_rouge2_f": 0.09737510689630051,
+        "avg_rougeL_f": 0.1736435190884628,
+        "avg_bleu1": 0.1141907297439209,
+        "avg_bleu2": 0.07735692393045819,
+        "avg_bleu3": 0.05803783973511134,
+        "avg_bleu4": 0.04396603176696525,
+        "avg_bert_precision": 0.8345354232356776,
+        "avg_bert_recall": 0.8709228196535478,
+        "avg_bert_f1": 0.8520472763571109,
+        "avg_meteor": 0.24038430685690043,
+        "avg_sbert_similarity": 0.3981569847294833,
+        "avg_syntax_validity": 1.0,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.0,
+        "avg_token_efficiency": 156.0531746031746,
+        "avg_compression_retention": 0.0
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_exact_match": [
+      "h_amem_protected"
+    ],
+    "avg_f1": [
+      "h_amem_protected"
+    ],
+    "avg_rouge1_f": [
+      "h_amem_protected"
+    ],
+    "avg_rouge2_f": [
+      "h_amem_protected"
+    ],
+    "avg_rougeL_f": [
+      "h_amem_protected"
+    ],
+    "avg_bleu1": [
+      "h_amem_protected"
+    ],
+    "avg_bleu2": [
+      "h_amem_protected"
+    ],
+    "avg_bleu3": [
+      "h_amem_protected"
+    ],
+    "avg_bleu4": [
+      "h_amem_protected"
+    ],
+    "avg_bert_precision": [
+      "h_amem_protected"
+    ],
+    "avg_bert_recall": [
+      "h_amem_protected"
+    ],
+    "avg_bert_f1": [
+      "h_amem_protected"
+    ],
+    "avg_meteor": [
+      "h_amem_protected"
+    ],
+    "avg_sbert_similarity": [
+      "h_amem_protected"
+    ],
+    "avg_syntax_validity": [
+      "h_amem_protected"
+    ],
+    "avg_test_pass_rate": [
+      "h_amem_protected"
+    ],
+    "avg_ast_similarity": [
+      "h_amem_protected"
+    ],
+    "avg_code_embedding_similarity": [
+      "h_amem_protected"
+    ],
+    "avg_requirements_met": [
+      "h_amem_protected"
+    ],
+    "avg_token_efficiency": [
+      "h_amem_protected"
+    ],
+    "avg_compression_retention": [
+      "h_amem_protected"
+    ]
+  },
+  "statistical_comparisons": []
+}

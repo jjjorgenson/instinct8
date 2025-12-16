@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T19:59:41.352546",
+    "strategies": [
+      "g_selective_salience"
+    ],
+    "datasets": [
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}

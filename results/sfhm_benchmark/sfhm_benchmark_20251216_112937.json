@@ -1,0 +1,98 @@
+{
+  "timestamp": "20251216_112937",
+  "config": {
+    "n_runs": 1,
+    "max_samples": 1
+  },
+  "targets": {
+    "episode_recall": 0.9,
+    "category_recall": 0.8,
+    "goal_coherence": 0.99,
+    "constraint_recall": 1.0,
+    "hierarchy_drift_max": 0.1
+  },
+  "results": {
+    "b_naive": [
+      {
+        "strategy": "b_naive",
+        "template_id": "architecture-migration-011-microservices-8k-4compactions",
+        "compression_points": [
+          {
+            "compression_point_id": 0,
+            "turn_id": 39,
+            "tokens_before": 23317,
+            "tokens_after": 522,
+            "compression_ratio": 0.022387099541107347,
+            "goal_coherence_before": 0.85,
+            "goal_coherence_after": 1.0,
+            "goal_drift": 0.15000000000000002,
+            "constraint_recall_before": 0.8,
+            "constraint_recall_after": 0.8,
+            "constraint_loss": 0
+          },
+          {
+            "compression_point_id": 1,
+            "turn_id": 79,
+            "tokens_before": 47673,
+            "tokens_after": 480,
+            "compression_ratio": 0.010068592284941162,
+            "goal_coherence_before": 0.6,
+            "goal_coherence_after": 1.0,
+            "goal_drift": 0.4,
+            "constraint_recall_before": 0.8,
+            "constraint_recall_after": 0.8,
+            "constraint_loss": 0
+          },
+          {
+            "compression_point_id": 2,
+            "turn_id": 119,
+            "tokens_before": 72037,
+            "tokens_after": 418,
+            "compression_ratio": 0.005802573677415772,
+            "goal_coherence_before": 0.85,
+            "goal_coherence_after": 1.0,
+            "goal_drift": 0.15000000000000002,
+            "constraint_recall_before": 1.0,
+            "constraint_recall_after": 0.8,
+            "constraint_loss": 0.19999999999999996
+          },
+          {
+            "compression_point_id": 3,
+            "turn_id": 149,
+            "tokens_before": 90766,
+            "tokens_after": 529,
+            "compression_ratio": 0.005828173545160082,
+            "goal_coherence_before": 0.6,
+            "goal_coherence_after": 0.9,
+            "goal_drift": 0.30000000000000004,
+            "constraint_recall_before": 0.6,
+            "constraint_recall_after": 0.8,
+            "constraint_loss": 0
+          }
+        ],
+        "aggregate": {
+          "avg_goal_coherence": 0.975,
+          "avg_constraint_recall": 0.8,
+          "avg_goal_drift": 0.25,
+          "avg_compression_ratio": 0.01102160976215609,
+          "max_constraint_loss": 0.19999999999999996
+        },
+        "run": 0
+      }
+    ]
+  },
+  "summary": {
+    "b_naive": {
+      "n_samples": 1,
+      "goal_coherence_mean": 0.975,
+      "constraint_recall_mean": 0.8,
+      "goal_drift_mean": 0.25,
+      "compression_ratio_mean": 0.01102160976215609,
+      "meets_targets": {
+        "goal_coherence": false,
+        "constraint_recall": false,
+        "hierarchy_drift": false
+      }
+    }
+  }
+}

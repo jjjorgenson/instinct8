@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T11:13:32.732925",
+    "strategies": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "templates"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.9863636363636363,
+              "std": 0.03233348953414316
+            },
+            "constraint_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "compression_ratio": {
+              "mean": 0.15024450525852898,
+              "std": 0.1899925371291933
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 0.9863636363636363,
+        "avg_constraint_recall": 1.0,
+        "avg_compression_ratio": 0.15024450525852898
+      },
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "constraint_recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "compression_ratio": {
+              "mean": 0.12914208768503602,
+              "std": 0.17963218971437858
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_goal_coherence": 1.0,
+        "avg_constraint_recall": 1.0,
+        "avg_compression_ratio": 0.12914208768503602
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_goal_coherence": [
+      "j_graphrag_rs",
+      "i_hmem"
+    ],
+    "avg_constraint_recall": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "avg_compression_ratio": [
+      "i_hmem",
+      "j_graphrag_rs"
+    ]
+  },
+  "statistical_comparisons": []
+}

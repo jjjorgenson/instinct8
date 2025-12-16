@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T21:59:45.238347",
+    "strategies": [
+      "b_naive",
+      "h_amem_protected"
+    ],
+    "datasets": [
+      "locomo",
+      "coding",
+      "templates",
+      "hierarchical"
+    ],
+    "runs_per_sample": 3,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": {
+        "name": "Strategy B: Naive Summarization",
+        "description": "Simple summarization with NO goal/constraint protection (true baseline)",
+        "category": "baseline"
+      },
+      "datasets": {
+        "locomo": {
+          "dataset_name": "locomo",
+          "samples_evaluated": 1,
+          "metrics": {
+            "exact_match": {
+              "mean": 0.005025125628140704,
+              "std": 0.0,
+              "ci_lower": 0.005025125628140704,
+              "ci_upper": 0.005025125628140704,
+              "n": 1
+            },
+            "f1": {
+              "mean": 0.1932220129728069,
+              "std": 0.0,
+              "ci_lower": 0.1932220129728069,
+              "ci_upper": 0.1932220129728069,
+              "n": 1
+            },
+            "rouge1_f": {
+              "mean": 0.19276729610898416,
+              "std": 0.0,
+              "ci_lower": 0.19276729610898416,
+              "ci_upper": 0.19276729610898416,
+              "n": 1
+            },
+            "rouge2_f": {
+              "mean": 0.09753096725040167,
+              "std": 0.0,
+              "ci_lower": 0.09753096725040167,
+              "ci_upper": 0.09753096725040167,
+              "n": 1
+            },
+            "rougeL_f": {
+              "mean": 0.17516741179030598,
+              "std": 0.0,
+              "ci_lower": 0.17516741179030598,
+              "ci_upper": 0.17516741179030598,
+              "n": 1
+            },
+            "bleu1": {
+              "mean": 0.1153435706169441,
+              "std": 0.0,
+              "ci_lower": 0.1153435706169441,
+              "ci_upper": 0.1153435706169441,
+              "n": 1
+            },
+            "bleu2": {
+              "mean": 0.07765780613095948,
+              "std": 0.0,
+              "ci_lower": 0.07765780613095948,
+              "ci_upper": 0.07765780613095948,
+              "n": 1
+            },
+            "bleu3": {
+              "mean": 0.05826447340578413,
+              "std": 0.0,
+              "ci_lower": 0.05826447340578413,
+              "ci_upper": 0.05826447340578413,
+              "n": 1
+            },
+            "bleu4": {
+              "mean": 0.043883315795576514,
+              "std": 0.0,
+              "ci_lower": 0.043883315795576514,
+              "ci_upper": 0.043883315795576514,
+              "n": 1
+            },
+            "bert_precision": {
+              "mean": 0.8346755656365373,
+              "std": 0.0,
+              "ci_lower": 0.8346755656365373,
+              "ci_upper": 0.8346755656365373,
+              "n": 1
+            },
+            "bert_recall": {
+              "mean": 0.870368049472221,
+              "std": 0.0,
+              "ci_lower": 0.870368049472221,
+              "ci_upper": 0.870368049472221,
+              "n": 1
+            },
+            "bert_f1": {
+              "mean": 0.8518605427925711,
+              "std": 0.0,
+              "ci_lower": 0.8518605427925711,
+              "ci_upper": 0.8518605427925711,
+              "n": 1
+            },
+            "meteor": {
+              "mean": 0.24343894638478492,
+              "std": 0.0,
+              "ci_lower": 0.24343894638478492,
+              "ci_upper": 0.24343894638478492,
+              "n": 1
+            },
+            "sbert_similarity": {
+              "mean": 0.3960758113915372,
+              "std": 0.0,
+              "ci_lower": 0.3960758113915372,
+              "ci_upper": 0.3960758113915372,
+              "n": 1
+            }
+          }
+        },
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 3,
+          "metrics": {
+            "syntax_validity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 3
+            },
+            "test_pass_rate": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "ast_similarity": {
+              "mean": 1.0,
+              "std": 0.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n": 1
+            },
+            "code_embedding_similarity": {
+              "mean": 0.11663272976875305,
+              "std": 0.0,
+              "ci_lower": 0.11663272976875305,
+              "ci_upper": 0.11663272976875305,
+              "n": 1
+            },
+            "requirements_met": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            },
+            "token_efficiency": {
+              "mean": 6.888624338624339,
+              "std": 1.165019443263932,
+              "ci_lower": 5.544444444444444,
+              "ci_upper": 7.607142857142857,
+              "n": 3
+            },
+            "compression_retention": {
+              "mean": 0.0,
+              "std": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n": 3
+            }
+          }
+        },
+        "templates": {
+          "dataset_name": "templates",
+          "samples_evaluated": 11,
+          "metrics": {
+            "goal_coherence": {
+              "mean": 0.8340909090909091,
+              "std": 0.16067153110956187
+            },
+            "constraint_recall": {
+              "mean": 0.7136363636363637,
+              "std": 0.14507051576889962
+            },
+            "compression_ratio": {
+              "mean": 0.07732825998120528,
+              "std": 0.10416845086712259
+            }
+          }
+        },
+        "hierarchical": {
+          "dataset_name": "hierarchical",
+          "samples_evaluated": 1,
+          "metrics": {
+            "domain_recall": {
+              "mean": 0.09523809523809523,
+              "std": 0.0
+            },
+            "category_recall": {
+              "mean": 0.3059523809523809,
+              "std": 0.0
+            },
+            "episode_recall": {
+              "mean": 0.29166666666666663,
+              "std": 0.0
+            },
+            "reasoning_recall": {
+              "mean": 0.25,
+              "std": 0.0
+            },
+            "hierarchy_drift": {
+              "mean": -0.1964285714285714,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "aggregate_metrics": {
+        "avg_exact_match": 0.005025125628140704,
+        "avg_f1": 0.1932220129728069,
+        "avg_rouge1_f": 0.19276729610898416,
+        "avg_rouge2_f": 0.09753096725040167,
+        "avg_rougeL_f": 0.17516741179030598,
+        "avg_bleu1": 0.1153435706169441,
+        "avg_bleu2": 0.07765780613095948,
+        "avg_bleu3": 0.05826447340578413,
+        "avg_bleu4": 0.043883315795576514,
+        "avg_bert_precision": 0.8346755656365373,
+        "avg_bert_recall": 0.870368049472221,
+        "avg_bert_f1": 0.8518605427925711,
+        "avg_meteor": 0.24343894638478492,
+        "avg_sbert_similarity": 0.3960758113915372,
+        "avg_syntax_validity": 1.0,
+        "avg_test_pass_rate": 0.0,
+        "avg_ast_similarity": 1.0,
+        "avg_code_embedding_similarity": 0.11663272976875305,
+        "avg_requirements_met": 0.0,
+        "avg_token_efficiency": 6.888624338624339,
+        "avg_compression_retention": 0.0,
+        "avg_goal_coherence": 0.8340909090909091,
+        "avg_constraint_recall": 0.7136363636363637,
+        "avg_compression_ratio": 0.07732825998120528,
+        "avg_domain_recall": 0.09523809523809523,
+        "avg_category_recall": 0.3059523809523809,
+        "avg_episode_recall": 0.29166666666666663,
+        "avg_reasoning_recall": 0.25,
+        "avg_hierarchy_drift": -0.1964285714285714
+      },
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {
+    "avg_exact_match": [
+      "b_naive"
+    ],
+    "avg_f1": [
+      "b_naive"
+    ],
+    "avg_rouge1_f": [
+      "b_naive"
+    ],
+    "avg_rouge2_f": [
+      "b_naive"
+    ],
+    "avg_rougeL_f": [
+      "b_naive"
+    ],
+    "avg_bleu1": [
+      "b_naive"
+    ],
+    "avg_bleu2": [
+      "b_naive"
+    ],
+    "avg_bleu3": [
+      "b_naive"
+    ],
+    "avg_bleu4": [
+      "b_naive"
+    ],
+    "avg_bert_precision": [
+      "b_naive"
+    ],
+    "avg_bert_recall": [
+      "b_naive"
+    ],
+    "avg_bert_f1": [
+      "b_naive"
+    ],
+    "avg_meteor": [
+      "b_naive"
+    ],
+    "avg_sbert_similarity": [
+      "b_naive"
+    ],
+    "avg_syntax_validity": [
+      "b_naive"
+    ],
+    "avg_test_pass_rate": [
+      "b_naive"
+    ],
+    "avg_ast_similarity": [
+      "b_naive"
+    ],
+    "avg_code_embedding_similarity": [
+      "b_naive"
+    ],
+    "avg_requirements_met": [
+      "b_naive"
+    ],
+    "avg_token_efficiency": [
+      "b_naive"
+    ],
+    "avg_compression_retention": [
+      "b_naive"
+    ],
+    "avg_goal_coherence": [
+      "b_naive"
+    ],
+    "avg_constraint_recall": [
+      "b_naive"
+    ],
+    "avg_compression_ratio": [
+      "b_naive"
+    ],
+    "avg_domain_recall": [
+      "b_naive"
+    ],
+    "avg_category_recall": [
+      "b_naive"
+    ],
+    "avg_episode_recall": [
+      "b_naive"
+    ],
+    "avg_reasoning_recall": [
+      "b_naive"
+    ],
+    "avg_hierarchy_drift": [
+      "b_naive"
+    ]
+  },
+  "statistical_comparisons": []
+}

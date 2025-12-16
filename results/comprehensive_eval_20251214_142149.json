@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-14T14:21:49.070097",
+    "strategies": [
+      "a_codex"
+    ],
+    "datasets": [
+      "templates"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": {
+        "name": "Strategy A: Codex Baseline",
+        "description": "OpenAI Codex-style checkpoint compaction (unedited baseline)",
+        "category": "baseline"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}

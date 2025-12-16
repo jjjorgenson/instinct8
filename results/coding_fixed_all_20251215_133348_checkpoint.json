@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-15T13:33:48.626013",
+    "strategies": [
+      "a_codex",
+      "b_naive",
+      "c_amem",
+      "d_protected_core",
+      "e_hybrid",
+      "f_keyframe",
+      "g_selective_salience",
+      "h_amem_protected",
+      "i_hmem",
+      "j_graphrag_rs"
+    ],
+    "datasets": [
+      "coding"
+    ],
+    "runs_per_sample": 1,
+    "model": "gpt-4o-mini",
+    "confidence_level": 0.95
+  },
+  "strategies": {
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": {
+        "name": "Strategy A: Codex Baseline",
+        "description": "OpenAI Codex-style checkpoint compaction (unedited baseline)",
+        "category": "baseline"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": {
+        "name": "Strategy B: Naive Summarization",
+        "description": "Simple summarization with NO goal/constraint protection (true baseline)",
+        "category": "baseline"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "c_amem": {
+      "strategy_name": "c_amem",
+      "strategy_info": {
+        "name": "Strategy C: A-MEM",
+        "description": "Agentic memory with hybrid retrieval (BM25 + semantic)",
+        "category": "memory"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "d_protected_core": {
+      "strategy_name": "d_protected_core",
+      "strategy_info": {
+        "name": "Strategy D: Protected Core",
+        "description": "Explicit goal/constraint protection via ProtectedCore object",
+        "category": "goal_protection"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "e_hybrid": {
+      "strategy_name": "e_hybrid",
+      "strategy_info": {
+        "name": "Strategy E: Hybrid GraphRAG",
+        "description": "Knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "f_keyframe": {
+      "strategy_name": "f_keyframe",
+      "strategy_info": {
+        "name": "Strategy F: Keyframe",
+        "description": "Periodic snapshots (keyframes) of goal state",
+        "category": "goal_protection"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "g_selective_salience": {
+      "strategy_name": "g_selective_salience",
+      "strategy_info": {
+        "name": "Strategy G: Selective Salience",
+        "description": "Agent-as-Judge salience extraction and compression",
+        "category": "salience"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "h_amem_protected": {
+      "strategy_name": "h_amem_protected",
+      "strategy_info": {
+        "name": "Strategy H: A-MEM + Protected Core",
+        "description": "Hybrid combining A-MEM memory with Protected Core goal protection",
+        "category": "hybrid"
+      },
+      "datasets": {},
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "i_hmem": {
+      "strategy_name": "i_hmem",
+      "strategy_info": {
+        "name": "Strategy I: H-MEM",
+        "description": "Hierarchical Memory with 4-layer architecture and SQLite persistence",
+        "category": "memory"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    },
+    "j_graphrag_rs": {
+      "strategy_name": "j_graphrag_rs",
+      "strategy_info": {
+        "name": "Strategy J: GraphRAG-RS",
+        "description": "Rust-based knowledge graph + vector embeddings hybrid retrieval",
+        "category": "hybrid"
+      },
+      "datasets": {
+        "coding": {
+          "dataset_name": "coding",
+          "samples_evaluated": 0,
+          "metrics": {
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        }
+      },
+      "aggregate_metrics": {},
+      "statistical_summary": {}
+    }
+  },
+  "rankings": {},
+  "statistical_comparisons": []
+}
