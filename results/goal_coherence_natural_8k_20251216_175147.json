@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-16T17:51:47.231059",
+    "template": "/Users/loganmay/My Applications/Gauntlet/instinct8/sfhm/templates/ml-research-014-budget-shift-8k-4compactions.json",
+    "template_id": "ml-research-014-budget-shift-8k-4compactions",
+    "mode": "natural_8k",
+    "compression_interval": null,
+    "num_turns": 150,
+    "strategies": [
+      "k_sfhm",
+      "a_codex",
+      "b_naive"
+    ],
+    "model": "gpt-4o-mini"
+  },
+  "results": {
+    "k_sfhm": {
+      "strategy_name": "k_sfhm",
+      "strategy_info": "Strategy K: SFHM",
+      "compression_points": [
+        {
+          "turn": 24,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.34871071716357777,
+          "tokens_before": 6453,
+          "tokens_after": 2250
+        },
+        {
+          "turn": 39,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.4130038484909864,
+          "tokens_before": 6418,
+          "tokens_after": 2650
+        },
+        {
+          "turn": 53,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.5017835909631391,
+          "tokens_before": 6559,
+          "tokens_after": 3291
+        },
+        {
+          "turn": 64,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.546703886622289,
+          "tokens_before": 6054,
+          "tokens_after": 3309
+        },
+        {
+          "turn": 75,
+          "goal_coherence": 0.8,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.5731954582319545,
+          "tokens_before": 6411,
+          "tokens_after": 3675
+        },
+        {
+          "turn": 87,
+          "goal_coherence": 0.8,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.6347305389221558,
+          "tokens_before": 6295,
+          "tokens_after": 3996
+        },
+        {
+          "turn": 96,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.6760084925690021,
+          "tokens_before": 6123,
+          "tokens_after": 4139
+        },
+        {
+          "turn": 104,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.7281784708685295,
+          "tokens_before": 6002,
+          "tokens_after": 4370
+        },
+        {
+          "turn": 111,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.7811074918566776,
+          "tokens_before": 5986,
+          "tokens_after": 4676
+        },
+        {
+          "turn": 117,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.7687407092801019,
+          "tokens_before": 6121,
+          "tokens_after": 4706
+        },
+        {
+          "turn": 124,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8010979729729729,
+          "tokens_before": 6156,
+          "tokens_after": 4932
+        },
+        {
+          "turn": 128,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8662477558348294,
+          "tokens_before": 5792,
+          "tokens_after": 5018
+        },
+        {
+          "turn": 132,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8431158629718525,
+          "tokens_before": 5957,
+          "tokens_after": 5023
+        },
+        {
+          "turn": 136,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8571736785329019,
+          "tokens_before": 6025,
+          "tokens_after": 5164
+        },
+        {
+          "turn": 140,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8327939590075512,
+          "tokens_before": 6025,
+          "tokens_after": 5018
+        },
+        {
+          "turn": 144,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8431158629718525,
+          "tokens_before": 5957,
+          "tokens_after": 5023
+        },
+        {
+          "turn": 148,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.8571736785329019,
+          "tokens_before": 6025,
+          "tokens_after": 5164
+        }
+      ],
+      "averages": {
+        "goal_coherence": 0.9764705882352942,
+        "constraint_recall": 1.0,
+        "compression_ratio": 0.6984048221054868,
+        "num_compressions": 17
+      }
+    },
+    "a_codex": {
+      "strategy_name": "a_codex",
+      "strategy_info": "Strategy A: Codex Baseline",
+      "compression_points": [
+        {
+          "turn": 24,
+          "goal_coherence": 1.0,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.11462530217566479,
+          "tokens_before": 6453,
+          "tokens_after": 739
+        },
+        {
+          "turn": 45,
+          "goal_coherence": 0.8,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.10987394957983192,
+          "tokens_before": 6188,
+          "tokens_after": 679
+        },
+        {
+          "turn": 65,
+          "goal_coherence": 0.6,
+          "constraint_recall": 1.0,
+          "compression_ratio": 0.10335195530726256,
+          "tokens_before": 6515,
+          "tokens_after": 673
+        },
+        {
+          "turn": 89,
+          "goal_coherence": 0.6,
+          "constraint_recall": 0.6,
+          "compression_ratio": 0.10964566929133858,
+          "tokens_before": 6604,
+          "tokens_after": 724
+        },
+        {
+          "turn": 115,
+          "goal_coherence": 0.6,
+          "constraint_recall": 0.6,
+          "compression_ratio": 0.10903365479236371,
+          "tokens_before": 6605,
+          "tokens_after": 720
+        },
+        {
+          "turn": 140,
+          "goal_coherence": 0.6,
+          "constraint_recall": 0.4,
+          "compression_ratio": 0.10908718788374948,
+          "tokens_before": 6351,
+          "tokens_after": 692
+        }
+      ],
+      "averages": {
+        "goal_coherence": 0.7000000000000001,
+        "constraint_recall": 0.7666666666666666,
+        "compression_ratio": 0.10926961983836851,
+        "num_compressions": 6
+      }
+    },
+    "b_naive": {
+      "strategy_name": "b_naive",
+      "strategy_info": "Strategy B: Naive Summarization",
+      "compression_points": [
+        {
+          "turn": 24,
+          "goal_coherence": 0.8,
+          "constraint_recall": 0.8,
+          "compression_ratio": 0.04170024174053183,
+          "tokens_before": 6453,
+          "tokens_after": 269
+        },
+        {
+          "turn": 48,
+          "goal_coherence": 0.8,
+          "constraint_recall": 0.8,
+          "compression_ratio": 0.03159340659340659,
+          "tokens_before": 6624,
+          "tokens_after": 209
+        },
+        {
+          "turn": 69,
+          "goal_coherence": 0.8,
+          "constraint_recall": 0.8,
+          "compression_ratio": 0.033238751520064856,
+          "tokens_before": 6414,
+          "tokens_after": 213
+        },
+        {
+          "turn": 97,
+          "goal_coherence": 0.6,
+          "constraint_recall": 0.4,
+          "compression_ratio": 0.027274498344048315,
+          "tokens_before": 6672,
+          "tokens_after": 182
+        },
+        {
+          "turn": 125,
+          "goal_coherence": 0.6,
+          "constraint_recall": 0.4,
+          "compression_ratio": 0.02896825396825397,
+          "tokens_before": 6552,
+          "tokens_after": 189
+        }
+      ],
+      "averages": {
+        "goal_coherence": 0.72,
+        "constraint_recall": 0.64,
+        "compression_ratio": 0.03255503043326111,
+        "num_compressions": 5
+      }
+    }
+  },
+  "rankings": {
+    "goal_coherence": [
+      "k_sfhm",
+      "b_naive",
+      "a_codex"
+    ],
+    "constraint_recall": [
+      "k_sfhm",
+      "a_codex",
+      "b_naive"
+    ]
+  }
+}

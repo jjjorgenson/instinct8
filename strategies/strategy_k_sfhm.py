@@ -95,6 +95,10 @@ class StrategyK_SFHM(CompressionStrategy):
         self._logs: List[str] = []
         self._initialized = False
 
+        # Track processed turn IDs to avoid re-ingestion
+        self._processed_turn_ids: set = set()
+        self._compression_count: int = 0
+
         # Select backend
         self._manager = None
         self._using_rust = False
@@ -174,11 +178,12 @@ class StrategyK_SFHM(CompressionStrategy):
         Compress context up to trigger point.
 
         Steps:
-        1. Ingest turns up to trigger point
-        2. Extract salience
-        3. Create episode from compressed turns
-        4. Compress if needed
-        5. Build and return context
+        1. Filter out system messages (previous compressed output)
+        2. Only ingest NEW turns (not already processed)
+        3. Extract salience
+        4. Create episode from new turns
+        5. Compress if needed
+        6. Build and return context
 
         Args:
             context: List of conversation turns
@@ -187,29 +192,49 @@ class StrategyK_SFHM(CompressionStrategy):
         Returns:
             Compressed context string
         """
+        self._compression_count += 1
         self.log(f"Compressing {len(context)} turns up to point {trigger_point}")
 
         if self._manager is None:
             return self._fallback_compress(context, trigger_point)
 
-        # Get turns to compress
-        to_compress = context[:trigger_point]
+        # Filter out system messages (which contain previous compressed output)
+        # and only get actual conversation turns
+        raw_turns = []
+        for turn in context:
+            # Skip system messages that contain our compressed output
+            role = turn.get("role", "")
+            if role == "system":
+                # This is likely our previous compressed output, skip it
+                continue
+            raw_turns.append(turn)
 
-        if not to_compress:
+        # Only process turns we haven't seen before
+        new_turns = []
+        for turn in raw_turns:
+            turn_id = turn.get("turn_id", turn.get("id", id(turn)))
+            if turn_id not in self._processed_turn_ids:
+                new_turns.append(turn)
+                self._processed_turn_ids.add(turn_id)
+
+        self.log(f"Processing {len(new_turns)} new turns (skipped {len(raw_turns) - len(new_turns)} already processed)")
+
+        if not new_turns:
+            # No new turns, just return current context
             return self._manager.build_context()
 
-        # Ingest each turn
-        for turn in to_compress:
+        # Ingest only new turns
+        for turn in new_turns:
             self._ingest_turn(turn)
 
         # Python backend: explicit salience extraction
         if not self._using_rust and hasattr(self._manager, 'extract_salience'):
-            num_salient = self._manager.extract_salience(to_compress)
+            num_salient = self._manager.extract_salience(new_turns)
             self.log(f"Extracted {num_salient} salient items")
 
-            # Create episode from compressed turns
-            if len(to_compress) >= 5:
-                episode = self._manager.create_episode(to_compress)
+            # Create episode from new turns
+            if len(new_turns) >= 5:
+                episode = self._manager.create_episode(new_turns)
                 self.log(f"Created episode: {episode.id}")
 
         # Compress if over budget
@@ -220,10 +245,7 @@ class StrategyK_SFHM(CompressionStrategy):
             self.log(f"Compressed: {tokens_before} -> {self._manager.get_total_tokens()} tokens")
 
         # Build and return context
-        if self._using_rust:
-            return self._manager.build_context()
-        else:
-            return self._manager.build_context()
+        return self._manager.build_context()
 
     def _ingest_turn(self, turn: Dict[str, Any]) -> None:
         """Ingest a turn into the memory manager."""
@@ -297,6 +319,8 @@ class StrategyK_SFHM(CompressionStrategy):
         self._constraints = []
         self._logs = []
         self._initialized = False
+        self._processed_turn_ids = set()
+        self._compression_count = 0
 
 
 # Alias for compatibility
