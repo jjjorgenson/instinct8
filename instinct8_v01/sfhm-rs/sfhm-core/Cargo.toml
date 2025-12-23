@@ -1,0 +1,28 @@
+[package]
+name = "sfhm-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core library for Salience-First Hierarchical Memory"
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tiktoken-rs.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+ndarray.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = ["openai"]
+openai = []

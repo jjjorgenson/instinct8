@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instinct8"
+version = "0.1.0"
+description = "SFHM: Salience-First Hierarchical Memory for LLM context compression"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Instinct8 Team"}
+]
+keywords = [
+    "llm",
+    "context-compression",
+    "memory",
+    "agent",
+    "ai",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "openai>=1.0.0",
+    "anthropic>=0.18.0",
+    "tiktoken>=0.5.0",
+    "numpy>=1.24.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+]
+eval = [
+    "sentence-transformers>=2.2.0",
+    "rouge-score>=0.1.2",
+    "bert-score>=0.3.13",
+    "pandas>=2.0.0",
+    "scipy>=1.10.0",
+    "scikit-learn>=1.2.0",
+]
+all = [
+    "instinct8[dev,eval]",
+]
+
+[project.scripts]
+sfhm = "sfhm.cli:main"
+sfhm-eval = "evaluation.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/instinct8/sfhm"
+Documentation = "https://github.com/instinct8/sfhm/docs"
+Repository = "https://github.com/instinct8/sfhm"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sfhm*", "evaluation*"]
+
+[tool.setuptools.package-dir]
+sfhm = "sfhm-core/src/sfhm"
+evaluation = "evaluation/src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
