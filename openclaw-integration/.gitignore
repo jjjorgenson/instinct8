@@ -1,0 +1,7 @@
+plugin/node_modules/
+plugin/coverage/
+sidecar/.env
+sidecar/.venv/
+sidecar/.pytest_cache/
+sidecar/__pycache__/
+sidecar/tests/load-test-results.json

@@ -1,0 +1,54 @@
+{
+  "id": "instinct8-compaction",
+  "name": "Instinct8 Goal-Preserving Compression",
+  "version": "0.1.0",
+  "description": "Strategy H (Selective Salience) compression with goal preservation for Kelly Router. Monitors context size and triggers sidecar compression to prevent goal drift in long-running agents.",
+  "author": "OpenClaw Team",
+  "openclaw_version": ">=0.1.0",
+  "main": "dist/index.js",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "sidecarUrl": {
+        "type": "string"
+      },
+      "threshold": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "strategy": {
+        "type": "string",
+        "enum": [
+          "selective-salience",
+          "protected-core"
+        ]
+      },
+      "fallbackStrategy": {
+        "type": "string",
+        "enum": [
+          "selective-salience",
+          "protected-core",
+          "standard"
+        ]
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "retries": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "fallbackToStandard": {
+        "type": "boolean"
+      },
+      "verbose": {
+        "type": "boolean"
+      }
+    }
+  }
+}
