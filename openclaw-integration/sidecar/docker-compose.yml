@@ -1,0 +1,19 @@
+services:
+  instinct8-sidecar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: instinct8-sidecar
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      PORT: ${PORT:-8765}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8765/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
