@@ -163,6 +163,35 @@ export class CompressionDetector {
   }
 
   /**
+   * Perform compression without threshold check (for pre-compaction hook).
+   * Use when OpenClaw has already decided to compact; we supply the replacement context.
+   *
+   * @param context Agent context (messages)
+   * @param goal Agent's original goal
+   * @param constraints Agent's constraints
+   * @returns Compressed context, or original on error if fallbackToStandard
+   */
+  async compressOnly(
+    context: AgentContext,
+    goal: string,
+    constraints: string[]
+  ): Promise<AgentContext> {
+    if (!this.config.enabled) {
+      return context;
+    }
+    try {
+      return await this._performCompression(context, goal, constraints);
+    } catch (error) {
+      console.error(`[instinct8] Compression failed: ${error}`);
+      if (this.config.fallbackToStandard) {
+        console.log('[instinct8] Falling back to original context (standard compaction will apply)');
+        return context;
+      }
+      return context;
+    }
+  }
+
+  /**
    * Fallback to OpenClaw's standard compaction (placeholder).
    * 
    * TODO: Integrate with OpenClaw's compaction API (Story 2.7).

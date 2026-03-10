@@ -1,7 +1,17 @@
 # Instinct8 -> OpenClaw Compaction Runbook
 
-**Date:** 2026-02-19
+**Date:** 2026-02-19 (updated 2026-03)
 **Goal:** from fresh clone to "instinct8 compaction enabled in OpenClaw and triggered at X% context usage".
+
+## Pre-compaction hook (context rewrite)
+
+The plugin uses **`before_compaction`**, not `before_agent_start`. OpenClaw does not allow plugins to rewrite the context window from `before_agent_start`; the compaction path does. So:
+
+- Set OpenClaw's **compaction threshold** to your desired trigger (e.g. 75% of context window). When that fires, OpenClaw calls `before_compaction`.
+- The plugin returns instinct8-compressed context; OpenClaw uses it as the new context window.
+- Configure OpenClaw's built-in compaction higher if you want it as a functional fallback when the plugin fails.
+
+**API verification:** If the hook payload or return shape differs from what we expect, run with `verbose: true` and check gateway logs for `[instinct8] before_compaction event keys:` and adjust `eventToAgentContext` / `buildReturnEvent` in `plugin/src/index.ts` to match.
 
 ## 1) Clone instinct8
 
@@ -34,19 +44,20 @@ curl -sS http://localhost:8765/health
 Check runtime logs:
 
 ```bash
-rg -n "\[instinct8\] (Initializing compression plugin|Threshold exceeded|Compression successful|Falling back to standard OpenClaw compaction)" ~/.openclaw/logs/gateway.log | tail -n 50
+rg -n "\[instinct8\]" ~/.openclaw/logs/gateway.log | tail -n 50
 ```
 
 Expected sequence:
 
 1. `Initializing compression plugin`
 2. `Sidecar health check: OK`
-3. `Threshold exceeded (...)`
-4. `Compression successful: ...`
+3. When compaction runs: `before_compaction` logs, then `Compression successful: ...` (or fallback message)
 
 ## 4) Set compaction at target X%
 
-The plugin uses token threshold (`threshold`), not percent directly.
+Compaction is triggered when **OpenClaw** decides to compact (at its configured threshold). The plugin's `threshold` in config can be used by OpenClaw or for logging; the actual trigger is OpenClaw's compaction threshold. Set that to your desired X% (e.g. 75%).
+
+Token math for reference:
 
 ```text
 threshold_tokens = floor(context_window_tokens * X / 100)

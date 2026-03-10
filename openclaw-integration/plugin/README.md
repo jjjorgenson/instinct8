@@ -1,13 +1,12 @@
 # Instinct8 Compaction Plugin for OpenClaw
 
-OpenClaw plugin that monitors context size and triggers Instinct8 sidecar compression before context overflow.
+OpenClaw plugin that rewrites the context window using Instinct8 sidecar compression when OpenClaw runs compaction.
 
 ## What it does
 
-- Hooks `before_agent_start`
-- Computes token pressure against configured `threshold`
-- Calls sidecar `/compress` using `selective-salience` (with fallback strategy)
-- Replaces context with compressed context on success
+- Hooks **`before_compaction`** (pre-compaction). OpenClaw does not allow context rewrite from `before_agent_start`; the compaction path does.
+- When OpenClaw is about to compact, the plugin receives the current context, calls the sidecar `/compress` (e.g. `selective-salience` with fallback), and returns the compressed context so OpenClaw uses it as the new context window.
+- Set OpenClaw's compaction threshold to your desired trigger (e.g. 75%); keep OpenClaw's built-in compaction higher as a functional fallback if the plugin fails.
 
 ## Install
 
