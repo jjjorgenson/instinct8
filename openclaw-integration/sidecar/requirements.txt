@@ -12,5 +12,5 @@ pytest
 pytest-cov
 ruff
 mypy
-aiohttp==3.9.1
-numpy==1.24.3
+aiohttp>=3.9.1
+numpy>=1.26.0,<3

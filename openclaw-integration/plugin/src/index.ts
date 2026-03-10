@@ -1,7 +1,8 @@
 /**
  * Instinct8 Compression Plugin for OpenClaw 2026.2.9+
- * 
- * Monitors context size and triggers goal-preserving compression via sidecar service.
+ *
+ * Uses the pre-compaction hook (before_compaction) so we can rewrite the context window.
+ * OpenClaw does not allow context rewrite from before_agent_start; the compaction path does.
  */
 
 // Type definitions for OpenClaw Plugin API (2026.2.9+)
@@ -13,10 +14,53 @@ interface OpenClawPluginApi {
   on(event: string, handler: (event: any, ctx?: any) => Promise<any>): void;
 }
 
-import { PluginConfig, AgentContext } from './types';
+import { PluginConfig, AgentContext, Message } from './types';
 import { CompressionDetector } from './compression-detector';
 import { extractGoal } from './goal-extractor';
 import { extractConstraints } from './constraint-extractor';
+
+/** Normalize a single message to { role, content: string }. */
+function normalizeMessage(m: any): Message | null {
+  if (!m || typeof m.role !== 'string') return null;
+  let content: string;
+  if (typeof m.content === 'string') {
+    content = m.content;
+  } else if (Array.isArray(m.content)) {
+    content = (m.content as any[])
+      .filter((p: any) => p?.type === 'text' && typeof p.text === 'string')
+      .map((p: any) => p.text)
+      .join('\n');
+  } else {
+    return null;
+  }
+  const role = m.role as 'system' | 'user' | 'assistant';
+  if (!['system', 'user', 'assistant'].includes(role)) return null;
+  return { role, content };
+}
+
+/** Normalize before_compaction event into AgentContext. OpenClaw sends { messageCount, compactingCount, messages, sessionFile }. */
+function eventToAgentContext(event: any): AgentContext | null {
+  const raw = event?.messages ?? event?.context?.messages ?? event?.context;
+  const arr = Array.isArray(raw) ? raw : (raw?.messages ? raw.messages : null);
+  if (!Array.isArray(arr) || arr.length === 0) return null;
+
+  const messages: Message[] = [];
+  for (const m of arr) {
+    const norm = normalizeMessage(m);
+    if (norm) messages.push(norm);
+  }
+  if (messages.length === 0) return null;
+
+  return {
+    messages,
+    metadata: event?.metadata ?? event?.context?.metadata,
+  };
+}
+
+/** Return replacement in the shape OpenClaw expects: { ...event, messages }. */
+function buildReturnEvent(event: any, updatedContext: AgentContext): any {
+  return { ...event, messages: updatedContext.messages };
+}
 
 const plugin = {
   id: "instinct8-compaction",
@@ -115,39 +159,43 @@ const plugin = {
         console.warn(`[instinct8] Sidecar health check error: ${error}`);
       });
 
-    // Register before_agent_start hook
-    api.on("before_agent_start", async (event, ctx) => {
+    // Pre-compaction hook: we can rewrite the context window here (before_agent_start cannot).
+    api.on("before_compaction", async (event, ctx) => {
       if (!detector) {
         return event;
       }
-      
+
+      if (cfg.verbose) {
+        console.log('[instinct8] before_compaction event keys:', Object.keys(event || {}));
+      }
+
+      const agentContext = eventToAgentContext(event);
+      if (!agentContext) {
+        console.warn('[instinct8] before_compaction: could not extract context from event, passing through');
+        return event;
+      }
+
       try {
-        // Extract goal and constraints
-        const goal = extractGoal(event.context, ctx?.workspaceDir);
-        const constraints = extractConstraints(event.context, ctx?.workspaceDir);
-        
+        const goal = extractGoal(agentContext, ctx?.workspaceDir);
+        const constraints = extractConstraints(agentContext, ctx?.workspaceDir);
+
         if (cfg.verbose) {
-          console.log(`[instinct8] Goal: ${goal.substring(0, 100)}...`);
-          console.log(`[instinct8] Constraints: ${constraints.length} found`);
+          console.log(`[instinct8] before_compaction: ${agentContext.messages.length} messages, goal length=${goal.length}, constraints=${constraints.length}`);
         }
-        
-        // Check and compress if needed
-        const updatedContext = await detector.checkAndCompress(
-          event.context,
-          goal,
-          constraints
-        );
-        
-        return { ...event, context: updatedContext };
-        
+
+        const updatedContext = await detector.compressOnly(agentContext, goal, constraints);
+        const result = buildReturnEvent(event, updatedContext);
+
+        if (cfg.verbose) {
+          console.log(`[instinct8] before_compaction: returning ${updatedContext.messages.length} messages`);
+        }
+
+        return result;
       } catch (error) {
-        console.error(`[instinct8] Plugin error: ${error}`);
-        
-        // Never crash the agent — always return valid context
+        console.error(`[instinct8] before_compaction error: ${error}`);
         if (cfg.fallbackToStandard) {
-          console.log('[instinct8] Returning original context due to error');
+          console.log('[instinct8] Returning original event (OpenClaw standard compaction will apply)');
         }
-        
         return event;
       }
     });
